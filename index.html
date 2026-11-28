@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Турниры по Brawl Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0ff;--panel:#fff;--panel2:#ece6ff;--ink:#1d1236;--muted:#6a5f88;--line:#d9d0f5;--accent:#ffc21a;--accent-ink:#2b1d00;--side:#2a1560;--good:#12905f;--bad:#d4294f}
+@media (prefers-color-scheme:dark){:root{--bg:#150c2b;--panel:#21143f;--panel2:#2c1d52;--ink:#f4efff;--muted:#a99fc9;--line:#3b2a6b;--side:#0f0720;--good:#3fd9a0;--bad:#ff6b8f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+h2,h3,.display{font-family:"Lilita One",Impact,sans-serif;font-weight:400;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--side);color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px}
+.logo{font-family:"Lilita One",Impact,sans-serif;font-size:26px;line-height:1.05;padding:0 8px}.logo span{color:var(--accent)}
+nav{display:flex;flex-direction:column;gap:6px}
+nav a{padding:12px 14px;border-radius:12px;font-weight:800;color:#cfc4f2;text-decoration:none}
+nav a:hover{background:rgba(255,255,255,.08)}nav a.on{background:var(--accent);color:var(--accent-ink)}
+.side small{margin-top:auto;color:#9b8fc4;padding:0 8px}
+main{padding:32px clamp(16px,4vw,48px) 64px;max-width:960px;width:100%}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head h2{font-size:clamp(30px,5vw,44px)}.head p{margin:4px 0 0;color:var(--muted)}
+.field,.search{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;min-width:0}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-size:14px;font-weight:700}
+tr:last-child td{border-bottom:0}
+.rank{font-family:"Lilita One",sans-serif;font-size:20px;width:44px}
+.tname{display:flex;align-items:center;gap:10px;font-weight:800}
+.badge{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:"Lilita One",sans-serif;color:#fff;flex:none}
+.pts{font-family:"Lilita One",sans-serif;font-size:20px}
+.muted{color:var(--muted)}.good{color:var(--good)}.bad{color:var(--bad)}
+.team{margin-bottom:12px;overflow:hidden}
+.team-btn{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;background:none;border:0;text-align:left}
+.team-btn .badge{width:44px;height:44px;font-size:20px}
+.chev{width:12px;height:12px;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted);transform:rotate(45deg);transition:transform .25s;margin:0 6px 0 auto}
+.team.open .chev{transform:rotate(225deg)}
+.slide{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}.team.open .slide{grid-template-rows:1fr}.slide>div{overflow:hidden}
+.players{list-style:none;margin:0;padding:0 12px 12px;display:grid;gap:8px}
+.player{width:100%;display:flex;align-items:center;gap:12px;background:var(--panel2);border:2px solid transparent;border-radius:12px;padding:10px 14px;text-align:left}
+.player:hover{border-color:var(--accent)}.role{margin-left:auto;font-size:13px;color:var(--muted)}
+.cap{background:var(--accent);color:var(--accent-ink);border-radius:6px;font-size:12px;font-weight:800;padding:1px 7px}
+.empty{color:var(--muted);padding:24px;text-align:center;border:2px dashed var(--line);border-radius:16px}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.match:last-child{border-bottom:0}.match .r{text-align:right}.score{font-family:"Lilita One",sans-serif;font-size:24px}.win{color:var(--good)}
+.match small{grid-column:1/-1;color:var(--muted)}
+dialog{border:0;border-radius:20px;padding:0;background:var(--panel);color:var(--ink);width:min(440px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,4,25,.65)}
+.dlg-top{padding:22px;color:#fff;position:relative}.dlg-top h3{font-size:30px}.dlg-top p{margin:2px 0 0}
+.close{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;font-size:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 22px 8px}
+.stat{background:var(--panel2);border-radius:12px;padding:12px 14px}.stat span{display:block;color:var(--muted);font-size:13px}
+.stat b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:24px}
+.bar{margin:8px 22px 22px}.track{height:12px;border-radius:8px;background:var(--panel2);overflow:hidden;margin-top:4px}.fill{height:100%;background:var(--accent)}
+.admin{display:grid;gap:16px}.admin form{padding:18px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
+.admin h3{grid-column:1/-1;font-size:22px}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:700}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:11px 18px;font-weight:800}
+.btn.del{background:none;color:var(--bad);padding:4px 10px;border:2px solid var(--line)}
+.msg{min-height:1.4em;font-weight:700}
+@media (max-width:720px){
+  .app{grid-template-columns:1fr}
+  .side{position:sticky;z-index:5;height:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .logo{font-size:16px;padding:0}.logo br{display:none}
+  nav{flex-direction:row;margin-left:auto;overflow-x:auto}nav a{padding:8px 10px;font-size:14px;white-space:nowrap}
+  .side small{display:none}.hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){.slide,.chev{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo">Brawl<br><span>Турниры</span></div>
+    <nav id="nav">
+      <a href="#/ranking" data-r="ranking">Рейтинг</a>
+      <a href="#/rosters" data-r="rosters">Ростеры</a>
+      <a href="#/matches" data-r="matches">Матчи</a>
+      <a href="#/admin" data-r="admin">Админка</a>
+    </nav>
+    <small>Неофициальный фан-проект. Не связан с Supercell.</small>
+  </aside>
+  <main id="view" aria-live="polite"></main>
+</div>
+<dialog id="dlg" aria-labelledby="dn">
+  <div class="dlg-top" id="dtop"><button class="close" id="dclose" aria-label="Закрыть">×</button><h3 id="dn"></h3><p id="dsub"></p></div>
+  <div class="stats" id="dstats"></div>
+  <div class="bar"><span class="muted" id="dwr"></span><div class="track"><div class="fill" id="dfill"></div></div></div>
+</dialog>
+
+<script>
+/* Очки рейтинга: меняйте числа здесь */
+const POINTS_WIN = 30, POINTS_LOSS = 0;
+
+const $ = s => document.querySelector(s);
+const view = $("#view");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB = { teams: [], players: [], matches: [] };
+let pass = sessionStorage.getItem("adminPass") || "";
+let query = "";
+
+async function load() {
+  try {
+    const r = await fetch("/api/data");
+    if (!r.ok) throw 0;
+    DB = await r.json();
+  } catch { view.innerHTML = '<div class="empty">Не удалось загрузить данные. Обновите страницу через минуту.</div>'; return false; }
+  return true;
+}
+
+/* Подсчёт статистики команд */
+function teamStats() {
+  const m = new Map(DB.teams.map(t => [t.id, { ...t, w: 0, l: 0, pts: 0, players: [] }]));
+  DB.players.forEach(p => m.get(p.team_id)?.players.push(p));
+  DB.matches.forEach(x => {
+    const a = m.get(x.team1), b = m.get(x.team2);
+    if (!a || !b || x.score1 === x.score2) return;
+    const [win, lose] = x.score1 > x.score2 ? [a, b] : [b, a];
+    win.w++; win.pts += POINTS_WIN; lose.l++; lose.pts += POINTS_LOSS;
+  });
+  return [...m.values()];
+}
+const ranked = () => teamStats().sort((a, b) => b.pts - a.pts || b.w - a.w || a.l - b.l || a.name.localeCompare(b.name));
+const badge = t => `<span class="badge" style="background:${esc(t.color)}">${esc(t.name[0])}</span>`;
+
+/* Страницы */
+function pageRanking() {
+  const rows = ranked().map((t, i) => `<tr>
+    <td class="rank">${i + 1}</td>
+    <td><span class="tname">${badge(t)}${esc(t.name)}</span></td>
+    <td class="muted hide-m">${t.players.map(p => esc(p.nick)).join(", ")}</td>
+    <td><span class="good">${t.w}</span> / <span class="bad">${t.l}</span></td>
+    <td class="pts">${t.pts}</td></tr>`).join("");
+  view.innerHTML = `<div class="head"><div><h2>Рейтинг команд</h2><p>За победу в матче: ${POINTS_WIN} очков.</p></div></div>
+  ${rows ? `<div class="card scroll"><table><thead><tr><th>#</th><th>Команда</th><th class="hide-m">Состав</th><th>В / П</th><th>Очки</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    : '<div class="empty">Команд пока нет. Добавьте их в админке.</div>'}`;
+}
+
+function pageRosters() {
+  view.innerHTML = `<div class="head"><div><h2>Ростеры</h2><p>Нажмите на команду, затем на игрока.</p></div>
+    <input class="search" id="q" type="search" placeholder="Поиск команды или игрока" aria-label="Поиск" value="${esc(query)}"></div><div id="teams"></div>`;
+  $("#q").addEventListener("input", e => { query = e.target.value; drawTeams(); });
+  drawTeams();
+}
+function drawTeams() {
+  const f = query.trim().toLowerCase();
+  const html = ranked().map(t => {
+    const hit = t.name.toLowerCase().includes(f);
+    const ps = t.players.filter(p => hit || p.nick.toLowerCase().includes(f));
+    if (!ps.length && !hit) return "";
+    const open = f && !hit ? " open" : "";
+    return `<article class="card team${open}"><button class="team-btn" aria-expanded="${!!open}">${badge(t)}
+      <span><span class="display" style="font-size:21px">${esc(t.name)}</span><br><span class="muted" style="font-size:14px">Игроков: ${t.players.length}</span></span>
+      <span class="chev"></span></button>
+      <div class="slide"><div><ul class="players">${ps.map(p => `<li><button class="player" data-id="${p.id}"><b>${esc(p.nick)}</b>${/капитан/i.test(p.role) ? '<span class="cap">К</span>' : ''}<span class="role">${esc(p.role)}</span></button></li>`).join("") || '<li class="muted">В команде пока нет игроков.</li>'}</ul></div></div></article>`;
+  }).join("");
+  $("#teams").innerHTML = html || '<div class="empty">Ничего не найдено. Проверьте написание.</div>';
+}
+
+function matchRow(x) {
+  const a = DB.teams.find(t => t.id === x.team1), b = DB.teams.find(t => t.id === x.team2);
+  if (!a || !b) return "";
+  return `<div class="match"><span class="${x.score1 > x.score2 ? "win" : ""}"><b>${esc(a.name)}</b></span>
+    <span class="score">${x.score1} : ${x.score2}</span><span class="r ${x.score2 > x.score1 ? "win" : ""}"><b>${esc(b.name)}</b></span>
+    <small>${esc(x.tournament)}${x.tournament && x.played_at ? " · " : ""}${esc(x.played_at)}</small></div>`;
+}
+function pageMatches() {
+  const rows = DB.matches.map(matchRow).join("");
+  view.innerHTML = `<div class="head"><div><h2>Матчи</h2><p>Последние результаты.</p></div></div>
+    ${rows ? `<div class="card">${rows}</div>` : '<div class="empty">Матчей пока нет.</div>'}`;
+}
+
+function pageAdmin() {
+  if (!pass) {
+    view.innerHTML = `<div class="head"><div><h2>Админка</h2><p>Вход для организаторов.</p></div></div>
+    <form class="card admin" id="login" style="padding:18px;max-width:380px"><label>Пароль<input class="field" type="password" id="pw" autocomplete="current-password"></label>
+    <button class="btn">Войти</button><div class="msg bad" id="msg"></div></form>`;
+    $("#login").onsubmit = async e => {
+      e.preventDefault();
+      const r = await adminCall({ action: "check" }, $("#pw").value);
+      if (r.ok) { pass = $("#pw").value; sessionStorage.setItem("adminPass", pass); pageAdmin(); }
+      else $("#msg").textContent = r.error || "Не получилось войти";
+    };
+    return;
+  }
+  const opts = DB.teams.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join("");
+  const today = new Date().toISOString().slice(0, 10);
+  view.innerHTML = `<div class="head"><div><h2>Админка</h2><p>Изменения сразу появятся на сайте.</p></div><button class="btn" id="logout">Выйти</button></div>
+  <div class="admin">
+    <form class="card" data-a="addTeam"><h3>Новая команда</h3>
+      <label>Название<input class="field" name="name" required maxlength="60"></label>
+      <label>Цвет<input class="field" name="color" type="color" value="#6c3df0"></label><button class="btn">Добавить</button></form>
+    <form class="card" data-a="addPlayer"><h3>Новый игрок</h3>
+      <label>Команда<select class="field" name="team_id" required>${opts}</select></label>
+      <label>Ник<input class="field" name="nick" required maxlength="40"></label>
+      <label>Тег<input class="field" name="tag" placeholder="#ABC123" maxlength="20"></label>
+      <label>Роль<select class="field" name="role"><option>Капитан</option><option selected>Основа</option><option>Запас</option></select></label>
+      <label>Основной боец<input class="field" name="main" maxlength="30"></label>
+      <label>Кубки<input class="field" name="trophies" type="number" min="0" value="0"></label><button class="btn">Добавить</button></form>
+    <form class="card" data-a="addMatch"><h3>Новый матч</h3>
+      <label>Команда 1<select class="field" name="team1" required>${opts}</select></label>
+      <label>Счёт 1<input class="field" name="score1" type="number" min="0" value="0"></label>
+      <label>Счёт 2<input class="field" name="score2" type="number" min="0" value="0"></label>
+      <label>Команда 2<select class="field" name="team2" required>${opts}</select></label>
+      <label>Турнир<input class="field" name="tournament" maxlength="60"></label>
+      <label>Дата<input class="field" name="played_at" type="date" value="${today}"></label><button class="btn">Добавить</button></form>
+    <div class="msg" id="msg"></div>
+    <div class="card scroll"><table><thead><tr><th>Что удалить</th><th></th></tr></thead><tbody>
+      ${DB.teams.map(t => `<tr><td>Команда: <b>${esc(t.name)}</b> <span class="muted">(вместе с игроками и матчами)</span></td><td><button class="btn del" data-t="teams" data-id="${t.id}">Удалить</button></td></tr>`).join("")}
+      ${DB.players.map(p => `<tr><td>Игрок: ${esc(p.nick)}</td><td><button class="btn del" data-t="players" data-id="${p.id}">Удалить</button></td></tr>`).join("")}
+      ${DB.matches.map(x => `<tr><td>Матч №${x.id}: ${esc(DB.teams.find(t => t.id === x.team1)?.name)} ${x.score1}:${x.score2} ${esc(DB.teams.find(t => t.id === x.team2)?.name)}</td><td><button class="btn del" data-t="matches" data-id="${x.id}">Удалить</button></td></tr>`).join("")}
+    </tbody></table></div></div>`;
+  $("#logout").onclick = () => { pass = ""; sessionStorage.removeItem("adminPass"); pageAdmin(); };
+  view.querySelectorAll("form[data-a]").forEach(f => f.onsubmit = async e => {
+    e.preventDefault();
+    await send({ action: f.dataset.a, ...Object.fromEntries(new FormData(f)) });
+  });
+  view.querySelectorAll(".del").forEach(b => b.onclick = async () => {
+    if (confirm("Удалить? Это нельзя отменить.")) await send({ action: "delete", table: b.dataset.t, id: b.dataset.id });
+  });
+}
+async function adminCall(body, password = pass) {
+  try {
+    const r = await fetch("/api/admin", { method: "POST", headers: { "content-type": "application/json", "x-admin-password": password }, body: JSON.stringify(body) });
+    return await r.json();
+  } catch { return { error: "Нет связи с сервером" }; }
+}
+async function send(body) {
+  const r = await adminCall(body);
+  if (r.ok) { await load(); pageAdmin(); $("#msg").textContent = "Готово."; }
+  else { $("#msg").className = "msg bad"; $("#msg").textContent = r.error || "Ошибка"; if (r.error === "Неверный пароль") { pass = ""; sessionStorage.removeItem("adminPass"); } }
+}
+
+/* Карточка игрока */
+function openPlayer(id) {
+  const p = DB.players.find(x => x.id == id); if (!p) return;
+  const t = teamStats().find(x => x.id === p.team_id);
+  const played = t.w + t.l, wr = played ? Math.round(t.w / played * 100) : 0;
+  $("#dtop").style.background = t.color;
+  $("#dn").textContent = p.nick; $("#dsub").textContent = `${t.name}${p.tag ? " · " + p.tag : ""}`;
+  $("#dstats").innerHTML = [["Роль", p.role], ["Основной боец", p.main || "—"], ["Кубки", Number(p.trophies).toLocaleString("ru-RU")],
+    ["Матчей команды", played], ["Побед", t.w], ["Поражений", t.l]]
+    .map(([k, v]) => `<div class="stat"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
+  $("#dwr").textContent = `Процент побед команды: ${wr}%`; $("#dfill").style.width = wr + "%";
+  $("#dlg").showModal();
+}
+$("#dclose").onclick = () => $("#dlg").close();
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+
+view.addEventListener("click", e => {
+  const pl = e.target.closest(".player"); if (pl) return openPlayer(pl.dataset.id);
+  const tb = e.target.closest(".team-btn");
+  if (tb) { const c = tb.closest(".team"); c.classList.toggle("open"); tb.setAttribute("aria-expanded", c.classList.contains("open")); }
+});
+
+/* Маршруты */
+const routes = { ranking: pageRanking, rosters: pageRosters, matches: pageMatches, admin: pageAdmin };
+function route() {
+  const r = (location.hash.replace("#/", "") || "ranking");
+  const name = routes[r] ? r : "ranking";
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === name));
+  routes[name]();
+}
+addEventListener("hashchange", route);
+load().then(ok => ok && route());
+</script>
+</body>
+</html>
