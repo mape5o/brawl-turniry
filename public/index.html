@@ -3,43 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brawl Турниры</title>
+<title>Vertex Tournaments</title>
+<link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0c;--panel:#151413;--panel2:#1f1c1a;--ink:#f2ede8;--muted:#9a9188;--line:#2c2825;--hot:#ff8a2a;--btn:#9a4f1a;--btnh:#b65b1d;--btnink:#ffe9d2;--good:#5fd08f;--bad:#ff7a6b;color-scheme:dark}
+:root{--bg:#09060f;--panel:#130f1d;--panel2:#1c1629;--ink:#f3effc;--muted:#9f98b5;--line:#2d2447;--hot:#a384ff;--neon:#b56cff;--btn:#5e40b0;--btnh:#7352c8;--btnink:#f0eaff;--good:#4fe39a;--bad:#ff6b8a;--gold:#ffc94a;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif}
-h2,h3,h4,.display{font-family:"Russo One",Impact,sans-serif;font-weight:400;margin:0}
+body{margin:0;color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;background:radial-gradient(900px 520px at 50% -140px,#2b1560 0,transparent 70%),radial-gradient(600px 420px at 100% 45%,#1a0e38 0,transparent 70%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34zM28 100V66M0 84V50l28-16 28 16v34l-28 16z' fill='none' stroke='%23b56cff' stroke-opacity='.07'/%3E%3C/svg%3E")}
+h1,h2,h3,h4,h5,.display{font-family:"Russo One",Impact,sans-serif;font-weight:400;margin:0}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}
 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
-.side{background:#050505;border-right:1px solid var(--line);padding:24px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px}
-.logo{font-family:"Russo One",Impact,sans-serif;font-size:22px;line-height:1.1;padding:0 10px}.logo span{color:var(--hot)}
-nav{display:flex;flex-direction:column;gap:4px}
-nav a{padding:11px 14px;border-radius:10px;font-weight:800;color:var(--muted);text-decoration:none;border-left:3px solid transparent}
-nav a:hover{background:var(--panel)}nav a.on{background:var(--panel2);color:var(--hot);border-left-color:var(--hot)}
-.side small{margin-top:auto;color:#6d655e;padding:0 10px}
-main{padding:12px clamp(16px,4vw,56px) 64px;width:100%;min-width:0}
-#view,.top{max-width:1100px;margin-left:auto;margin-right:auto}
-.top{height:48px}
-.gear{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:16px;z-index:7;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--muted)}
-.gear:hover{color:var(--ink);border-color:#5a4230}
-.head{margin:8px 0 20px}.head h2{font-size:clamp(28px,5vw,40px)}.head p{margin:6px 0 0;color:var(--muted)}
+.muted{color:var(--muted)}.good{color:var(--good)}.bad{color:var(--bad)}.gold{color:var(--gold)}.pad{padding:8px 4px;margin:0}
+
+/* верхняя панель */
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:18px;min-height:64px;padding:0 clamp(14px,3vw,32px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.topbar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,7,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:46px;width:auto;display:block;filter:drop-shadow(0 0 10px rgba(140,90,255,.5))}
+.brand b{display:block;font:400 19px/1 "Russo One",sans-serif;font-style:italic;letter-spacing:.04em}
+.brand small{display:block;color:var(--hot);font-size:9.5px;letter-spacing:.24em;font-weight:800;text-transform:uppercase;margin-top:3px}
+.nav{display:flex;gap:4px;margin:0 auto}
+.nav a{display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:9px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink);background:rgba(163,132,255,.08)}
+.nav a.on{color:#fff;background:rgba(163,132,255,.12);box-shadow:inset 0 -2px 0 var(--neon)}
+.nav svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gear{display:flex;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--muted)}
+.gear:hover{color:var(--ink);border-color:#51428a}
+main{max-width:1240px;margin:0 auto;padding:26px clamp(14px,3vw,32px) 24px;min-width:0}
+.foot{max-width:1240px;margin:0 auto;padding:8px clamp(14px,3vw,32px) 40px;color:#6b6682;font-size:13px}
+
+/* главная */
+.hero{position:relative;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:20px;min-height:340px;padding:clamp(22px,4vw,50px);padding-bottom:clamp(50px,6vw,76px);border:1px solid #3a2d63;border-radius:22px;overflow:hidden;background:radial-gradient(520px 320px at 85% 40%,rgba(150,90,255,.42),transparent 70%),linear-gradient(135deg,#1e1042,#0f0a20 62%);box-shadow:0 0 70px rgba(110,60,230,.2)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.8;background:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(181,108,255,.05) 14px 16px);-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%)}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(30px,5.2vw,58px);line-height:1.04;font-style:italic;margin:14px 0 10px;background:linear-gradient(180deg,#fff 20%,#c9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(130,80,255,.55));overflow-wrap:anywhere}
+.hero-sub{margin:0 0 22px;font-size:clamp(14px,2vw,18px);font-weight:700;color:#d9d0f2}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{display:grid;place-items:center}
+.hexart{width:min(280px,100%);filter:drop-shadow(0 0 26px rgba(140,90,255,.75))}
+.hero-img{max-width:100%;max-height:270px;border-radius:16px;border:1px solid #4a3a82;box-shadow:0 0 50px rgba(130,80,255,.55)}
+.statbar{position:relative;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;margin:-36px clamp(10px,3vw,40px) 0;background:rgba(17,12,30,.96);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.st{padding:16px 22px;border-right:1px solid var(--line);min-width:0}.st:last-child{border-right:0}
+.lab{display:block;margin-bottom:4px;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.val{font:400 24px/1.2 "Russo One",sans-serif;overflow-wrap:anywhere}
+.cd{display:flex;gap:16px}.cd span{text-align:center}.cd b{display:block;font:400 28px/1.1 "Russo One",sans-serif;font-variant-numeric:tabular-nums}.cd i{font-style:normal;color:var(--muted);font-size:11px}
+.cdt{font:400 22px/1.3 "Russo One",sans-serif}.cdt.live{color:var(--bad)}
+.hgrid{display:grid;grid-template-columns:1fr 330px;gap:26px;margin-top:34px;align-items:start}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px}.sech h2{font-size:19px;text-transform:uppercase;letter-spacing:.05em}.sech a{color:var(--hot);font-weight:800;font-size:14px;text-decoration:none}
+.hcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.hcard{display:flex;gap:13px;align-items:center;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:.2s}
+.hcard:hover{border-color:var(--neon);box-shadow:0 0 24px rgba(150,90,255,.28);transform:translateY(-2px)}
+.hcard img,.hico{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none}
+.hico{display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}.hico svg{width:30px;height:30px}
+.hcard>div{min-width:0}.hcard b{display:block;line-height:1.2;overflow-wrap:anywhere}.hcard .gold{display:block;font-weight:800;margin:2px 0 6px}
+.lb{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.lbr{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.lbr:last-child{border-bottom:0}
+.lbr:hover b{color:var(--hot)}.lbr .n{width:18px;color:var(--hot);font-family:"Russo One",sans-serif}
+.lbr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr .badge{width:30px;height:30px;font-size:14px}
+
+/* общие элементы */
+.head{margin:4px 0 22px}.head h2{font-size:clamp(26px,4.6vw,40px);font-style:italic;text-transform:uppercase}.head p{margin:6px 0 0;color:var(--muted)}
 .field{width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 12px;min-width:0}
 .search{max-width:380px;margin-bottom:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-th{color:var(--muted);font-size:13px;font-weight:700}tr:last-child td{border-bottom:0}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}tr:last-child td{border-bottom:0}
 tr[data-id]{cursor:pointer}tr[data-id]:hover{background:var(--panel2)}
 .rank{font-family:"Russo One",sans-serif;color:var(--hot);width:44px}
 .tbtn{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-weight:800;text-align:left}
 .badge{overflow:hidden;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:"Russo One",sans-serif;color:#fff;flex:none}
-.pts{font-family:"Russo One",sans-serif;font-size:18px}
-.muted{color:var(--muted)}.good{color:var(--good)}.bad{color:var(--bad)}.pad{padding:8px 4px;margin:0}
+.badge.logo{background:var(--panel2)}.badge img{width:100%;height:100%;object-fit:contain;border-radius:inherit;display:block}
 .team{margin-bottom:10px;overflow:hidden}
 .team-btn{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;background:none;border:0;text-align:left}
 .team-btn .badge{width:42px;height:42px;font-size:18px}
@@ -48,7 +87,7 @@ tr[data-id]{cursor:pointer}tr[data-id]:hover{background:var(--panel2)}
 .slide{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}.team.open .slide{grid-template-rows:1fr}.slide>div{overflow:hidden}
 .players{list-style:none;margin:0;padding:0 12px 12px;display:grid;gap:8px}
 .player{width:100%;display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid transparent;border-radius:10px;padding:10px 14px;text-align:left}
-.player:hover{border-color:var(--hot)}.role{margin-left:auto;font-size:13px;color:var(--muted)}
+.player:hover{border-color:var(--neon)}.role{margin-left:auto;font-size:13px;color:var(--muted)}
 .cap{background:var(--btn);color:var(--btnink);border-radius:5px;font-size:12px;font-weight:800;padding:0 7px}
 .empty{color:var(--muted);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px}
 .sec{font-size:18px;margin:22px 0 10px;color:var(--hot)}
@@ -57,14 +96,31 @@ tr[data-id]{cursor:pointer}tr[data-id]:hover{background:var(--panel2)}
 .sc{font-family:"Russo One",sans-serif;font-size:20px;white-space:nowrap}.sc.soon{color:var(--muted);font-size:15px}
 .match small,.mrow small{display:block;color:var(--muted);font-size:13px}.match small{grid-column:1/-1}
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}.mrow:last-child{border-bottom:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:3px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.chip.open{color:var(--good);border-color:#1f6b4a;background:#0b2219}
+.chip.live{color:var(--bad);border-color:#6e2440;background:#2a0f1b}.chip.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.tcard{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px;margin-bottom:12px;align-items:start}
+.tcard.past{grid-template-columns:110px 1fr;opacity:.78;padding:10px 14px}.tcard.noimg{grid-template-columns:1fr}
+.timg{padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel2);overflow:hidden;display:block;width:100%}.timg img{display:block;width:100%;height:auto}
+.tbody h3{font-size:20px}.tcard.past h3{font-size:16px}
+.trow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.facts{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 22px}.facts div{display:flex;gap:6px}.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:700}.facts a{color:var(--hot)}
+.info{margin:0;white-space:pre-wrap;color:#cdc8d8;font-size:15px}
+.shelf{margin:34px 0 12px;padding-top:18px;border-top:1px dashed var(--line);font-size:16px;color:var(--muted)}
+.rk{font-size:12px;font-weight:800;padding:0 7px;border:1px solid currentColor;border-radius:5px}
+.bigimg{display:block;width:100%;height:auto}#imgd{width:min(960px,96vw)}
+textarea.field{min-height:90px;resize:vertical}.prev{max-width:100%;max-height:160px;border-radius:8px;border:1px solid var(--line)}
+
+/* окна */
 dialog{border:1px solid var(--line);border-radius:16px;padding:0;background:var(--panel);color:var(--ink);width:min(580px,94vw);max-height:90vh;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog::backdrop{background:rgba(5,2,12,.78);backdrop-filter:blur(3px)}
 .dtop{padding:22px;position:relative;border-bottom:1px solid var(--line)}.dtop h3{font-size:28px;padding-right:40px}.dtop p{margin:2px 0 0;color:var(--muted)}
 .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:18px;line-height:1}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 22px 8px}
 .stat{background:var(--panel2);border-radius:10px;padding:10px 14px}.stat span{display:block;color:var(--muted);font-size:13px}
 .stat b{font-family:"Russo One",sans-serif;font-weight:400;font-size:20px}
-.bar{margin:8px 22px 22px}.track{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden;margin-top:4px}.fill{height:100%;background:var(--hot);opacity:.85}
+.bar{margin:8px 22px 22px}.track{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden;margin-top:4px}.fill{height:100%;background:linear-gradient(90deg,#7a4dff,var(--neon))}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;padding:16px 22px 22px}.cols h4{font-size:15px;margin-bottom:6px}
 #drawer{margin:0 0 0 auto;width:min(440px,100vw);height:100vh;height:100dvh;max-height:100dvh;border-radius:0;border-width:0 0 0 1px;animation:in .25s ease}
 @keyframes in{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
@@ -76,56 +132,51 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .dr form{padding:16px;display:grid;gap:10px}.dr form h4{color:var(--ink);font-size:16px;margin:0}
 label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{background:var(--btn);color:var(--btnink);border:0;border-radius:10px;padding:10px 16px;font-weight:800}.btn:hover{background:var(--btnh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--btn);color:var(--btnink);border:0;border-radius:10px;padding:10px 16px;font-weight:800;text-decoration:none}.btn:hover{background:var(--btnh)}
 .btn.sm{background:var(--panel2);color:var(--ink);padding:4px 10px;border:1px solid var(--line);font-size:13px}
 .btn.sm.del{color:var(--bad)}.btn.ghost{background:none;border:1px solid var(--line);color:var(--muted)}
+.btn.big{padding:13px 26px;font-size:15px;border-radius:12px;background:linear-gradient(135deg,#7a4dff,#b05cff);color:#fff;text-transform:uppercase;letter-spacing:.06em;box-shadow:0 6px 26px rgba(130,70,255,.45)}
+.btn.big:hover{filter:brightness(1.12)}.btn.ghost.big{background:rgba(255,255,255,.04);box-shadow:none;color:var(--ink)}
 .msg{min-height:1.4em;font-weight:700}.hint{background:var(--panel2);border-left:3px solid var(--hot);padding:8px 12px;border-radius:8px;font-size:14px}
 .dl{display:grid;gap:6px}.dl div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
-.badge.logo{background:var(--panel2)}.badge img{width:100%;height:100%;object-fit:contain;border-radius:inherit;display:block}
 .dl h5{margin:18px 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.tcard{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px;margin-bottom:12px;align-items:start}
-.tcard.past{grid-template-columns:110px 1fr;opacity:.78;padding:10px 14px}.tcard.noimg{grid-template-columns:1fr}
-.timg{padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel2);overflow:hidden;display:block;width:100%}.timg img{display:block;width:100%;height:auto}
-.tbody h3{font-size:20px}.tcard.past h3{font-size:16px}
-.trow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.chip{font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
-.chip.open{color:var(--hot);border-color:#6b3d17;background:#24160b}.chip.live{color:var(--good);border-color:#24523a;background:#0f2118}
-.facts{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 22px}.facts div{display:flex;gap:6px}.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:700}.facts a{color:var(--hot)}
-.info{margin:0;white-space:pre-wrap;color:#cfc7bf;font-size:15px}
-.shelf{margin:34px 0 12px;padding-top:18px;border-top:1px dashed var(--line);font-size:16px;color:var(--muted)}
-.rk{font-size:12px;font-weight:800;padding:0 7px;border:1px solid currentColor;border-radius:5px}
-.bigimg{display:block;width:100%;height:auto}#imgd{width:min(960px,96vw)}
-textarea.field{min-height:90px;resize:vertical}.prev{max-width:100%;max-height:160px;border-radius:8px;border:1px solid var(--line)}
-@media (max-width:720px){.tcard,.tcard.past{grid-template-columns:1fr}.tcard.past .timg{max-width:160px}}
-@media (max-width:720px){
-  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .side{align-self:start;z-index:5;height:auto;flex-direction:column;align-items:stretch;gap:4px;padding:6px 12px 0;padding-top:calc(6px + env(safe-area-inset-top,0px));border-right:0;border-bottom:1px solid var(--line)}
-  .logo{font-size:17px;padding:0 0 0 2px;min-height:40px;display:flex;align-items:center;gap:6px}.logo br{display:none}
-  nav{flex-direction:row;overflow-x:auto}nav a{flex:1;text-align:center;padding:9px 4px;font-size:13px;white-space:nowrap;border-left:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0}nav a.on{border-bottom-color:var(--hot)}
-  .gear{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:12px;z-index:7;padding:9px 11px}.top{height:0;padding:0}
-  th,td{padding:10px 8px}.match{padding:12px}.head{margin-top:14px}
-  .side small,.hide-m,.gear span{display:none}.cols{grid-template-columns:1fr}
+
+/* планшет */
+@media (max-width:1100px){
+  .nav a{padding:8px 9px;font-size:12px;letter-spacing:.04em}.gear span{display:none}
+  .hgrid{grid-template-columns:1fr}
+  .tcard{grid-template-columns:160px 1fr}.tcard.noimg{grid-template-columns:1fr}
 }
-@media (min-width:721px) and (max-width:1024px){.app{grid-template-columns:180px 1fr}.side{padding:20px 10px}main{padding-left:20px;padding-right:20px}.tcard{grid-template-columns:160px 1fr}.tcard.noimg{grid-template-columns:1fr}}
+/* телефон: нижняя панель вкладок */
+@media (max-width:820px){
+  .topbar{min-height:56px;justify-content:space-between}.brand img{height:42px}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;gap:0;justify-content:space-around;background:rgba(10,7,18,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .nav a{flex:1;flex-direction:column;gap:3px;padding:6px 2px;font-size:10px;letter-spacing:.03em;border-radius:10px;box-shadow:none!important}
+  .nav a.on{color:var(--hot);background:rgba(163,132,255,.14)}.nav svg{display:block}
+  main{padding-top:18px;padding-bottom:96px}.foot{padding-bottom:100px}
+  .hero{grid-template-columns:1fr;min-height:0;padding-bottom:56px}.hexart{display:none}.hero-art{min-height:0}.hero-img{max-height:190px}
+  .statbar{grid-template-columns:repeat(3,1fr);margin-top:-30px}.st.wide{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
+  .hide-m{display:none}.cols{grid-template-columns:1fr}
+  .tcard,.tcard.past{grid-template-columns:1fr}.tcard.past .timg{max-width:160px}
+  th,td{padding:11px 8px}.match{padding:12px}
+}
+@media (max-width:560px){.cta .btn{flex:1}.st{padding:12px 12px}.lab{font-size:10px;letter-spacing:.08em}.cd{gap:12px}.cd b{font-size:24px}.val{font-size:20px}.two{grid-template-columns:1fr}}
 @media (pointer:coarse){.btn.sm{padding:8px 12px}.field{padding:12px}.langs button{padding:12px}.player{padding:13px 14px}}
-@media (prefers-reduced-motion:reduce){.slide,.chev,#drawer{transition:none;animation:none}}
+@media (prefers-reduced-motion:reduce){.slide,.chev,#drawer,.hcard,.chip.live::before{transition:none;animation:none}}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="side">
-    <div class="logo">Brawl<br><span>Турниры</span></div>
-    <nav id="nav">
-      <a href="#/ranking" data-r="ranking"></a><a href="#/rosters" data-r="rosters"></a><a href="#/matches" data-r="matches"></a><a href="#/tournaments" data-r="tournaments"></a>
-    </nav>
-    <small id="disc"></small>
-  </aside>
-  <main>
-    <div class="top"><button class="gear" id="gear" aria-label="Settings">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M20 6h0M4 12h4M14 12h6M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span id="gtxt"></span></button></div>
-    <div id="view" aria-live="polite"></div>
-  </main>
-</div>
+<header class="topbar">
+  <a class="brand" href="#/home" aria-label="Vertex Tournaments">
+    <img src="data:image/webp;base64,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" alt="">
+    <span><b>VERTEX</b><small>Tournaments</small></span>
+  </a>
+  <nav class="nav" id="nav"><a href="#/home" data-r="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span></span></a><a href="#/ranking" data-r="ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span></span></a><a href="#/rosters" data-r="rosters"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg><span></span></a><a href="#/matches" data-r="matches"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span></span></a><a href="#/tournaments" data-r="tournaments"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span></span></a></nav>
+  <button class="gear" id="gear" aria-label="Settings">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M20 6h0M4 12h4M14 12h6M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span id="gtxt"></span></button>
+</header>
+<main id="view" aria-live="polite"></main>
+<footer class="foot" id="disc"></footer>
 <dialog id="dlg"></dialog>
 <dialog id="imgd"></dialog>
 <dialog id="drawer" aria-label="Settings"></dialog>
@@ -145,7 +196,7 @@ ru:{ranking:"Рейтинг",rosters:"Ростеры",matches:"Матчи",setti
  del_title:"Удаление",team_note:"(и игроки с матчами)",del_ask:"Удалить? Назад не вернуть.",fin:"Внести счёт",fin_hint:"Вносишь результат запланированного матча. После записи он станет сыгранным.",cancel:"Отмена",
  saved:"Сохранено.",err:"Что-то пошло не так.",load_err:"Данные не загрузились. Обнови страницу через минуту.",captain:"Капитан",base:"Основа",reserve:"Запас",match_n:"Матч №{n}",soon_tag:"скоро",
  disc:"Неофициальный фан-проект. Не связан с Supercell.",
- tournaments:"Турниры",tr_sub:"Где идёт набор и что уже прошло.",now:"Актуальные",past:"Прошедшие",prize:"Призовой фонд",start:"Старт",reg:"Регистрация",st_open:"Идёт набор",st_live:"Идёт сейчас",st_done:"Завершён",no_tr:"Турниров пока нет.",f_tour:"Новый турнир",status:"Статус",contact_l:"Кому писать в Telegram",info_l:"Информация",image_l:"Картинка (сетка или логотип)",img_bad:"Картинка не подошла, попробуй другую.",rank:"Ранг",rank_none:"Не указан",trophies_l:"Ранг",edit:"Изменить",save2:"Сохранить",edit_hint:"Правка: {name}",l_teams:"Команды",l_players:"Игроки",logo_l:"Логотип (по желанию)"},
+ tournaments:"Турниры",tr_sub:"Где идёт набор и что уже прошло.",now:"Актуальные",past:"Прошедшие",prize:"Призовой фонд",start:"Старт",reg:"Регистрация",st_open:"Идёт набор",st_live:"Идёт сейчас",st_done:"Завершён",no_tr:"Турниров пока нет.",f_tour:"Новый турнир",status:"Статус",contact_l:"Кому писать в Telegram",info_l:"Информация",image_l:"Картинка (сетка или логотип)",img_bad:"Картинка не подошла, попробуй другую.",rank:"Ранг",rank_none:"Не указан",trophies_l:"Ранг",edit:"Изменить",save2:"Сохранить",edit_hint:"Правка: {name}",l_teams:"Команды",l_players:"Игроки",logo_l:"Логотип (по желанию)",home:"Главная",hero_reg:"Регистрация",hero_more:"Подробнее",hero_gen_t:"Турниры по Brawl Stars",hero_gen_s:"Рейтинг, составы и матчи в одном месте.",hero_gen_b:"Смотреть рейтинг",starts_in:"До старта",live_now:"Идёт сейчас",tbd:"Скоро объявим",u_d:"дн",u_h:"ч",u_m:"мин",u_s:"сек",stat_teams:"Команд",stat_matches:"Матчей сыграно",top_teams:"Топ команд",all:"Все",feat:"Главный турнир"},
 uk:{ranking:"Рейтинг",rosters:"Ростери",matches:"Матчі",settings:"Налаштування",lang:"Мова",panel:"Панель",
  rank_sub:"Натисни на команду, щоб побачити її ігри.",th_team:"Команда",th_roster:"Склад",th_wl:"П / Пр",th_pts:"Очки",no_teams:"Команд поки немає.",
  ros_sub:"Тисни на команду, там склад. Потім на гравця.",search:"Знайти команду або гравця",players_n:"Гравців: {n}",no_players:"Тут поки нікого.",nothing:"Нічого не знайшли.",
@@ -158,7 +209,7 @@ uk:{ranking:"Рейтинг",rosters:"Ростери",matches:"Матчі",setti
  del_title:"Видалення",team_note:"(і гравці з матчами)",del_ask:"Видалити? Назад не повернути.",fin:"Внести рахунок",fin_hint:"Вносиш результат запланованого матчу. Після запису він стане зіграним.",cancel:"Скасувати",
  saved:"Збережено.",err:"Щось пішло не так.",load_err:"Дані не завантажились. Онови сторінку за хвилину.",captain:"Капітан",base:"Основа",reserve:"Запас",match_n:"Матч №{n}",soon_tag:"скоро",
  disc:"Неофіційний фан-проєкт. Не пов’язаний із Supercell.",
- tournaments:"Турніри",tr_sub:"Де йде набір і що вже минуло.",now:"Актуальні",past:"Минулі",prize:"Призовий фонд",start:"Старт",reg:"Реєстрація",st_open:"Іде набір",st_live:"Іде зараз",st_done:"Завершено",no_tr:"Турнірів поки немає.",f_tour:"Новий турнір",status:"Статус",contact_l:"Кому писати в Telegram",info_l:"Інформація",image_l:"Картинка (сітка або логотип)",img_bad:"Картинка не підійшла, спробуй іншу.",rank:"Ранг",rank_none:"Не вказано",trophies_l:"Ранг",edit:"Змінити",save2:"Зберегти",edit_hint:"Правка: {name}",l_teams:"Команди",l_players:"Гравці",logo_l:"Логотип (за бажанням)"},
+ tournaments:"Турніри",tr_sub:"Де йде набір і що вже минуло.",now:"Актуальні",past:"Минулі",prize:"Призовий фонд",start:"Старт",reg:"Реєстрація",st_open:"Іде набір",st_live:"Іде зараз",st_done:"Завершено",no_tr:"Турнірів поки немає.",f_tour:"Новий турнір",status:"Статус",contact_l:"Кому писати в Telegram",info_l:"Інформація",image_l:"Картинка (сітка або логотип)",img_bad:"Картинка не підійшла, спробуй іншу.",rank:"Ранг",rank_none:"Не вказано",trophies_l:"Ранг",edit:"Змінити",save2:"Зберегти",edit_hint:"Правка: {name}",l_teams:"Команди",l_players:"Гравці",logo_l:"Логотип (за бажанням)",home:"Головна",hero_reg:"Реєстрація",hero_more:"Докладніше",hero_gen_t:"Турніри з Brawl Stars",hero_gen_s:"Рейтинг, склади та матчі в одному місці.",hero_gen_b:"Дивитись рейтинг",starts_in:"До старту",live_now:"Іде зараз",tbd:"Скоро оголосимо",u_d:"дн",u_h:"год",u_m:"хв",u_s:"с",stat_teams:"Команд",stat_matches:"Матчів зіграно",top_teams:"Топ команд",all:"Усі",feat:"Головний турнір"},
 en:{ranking:"Ranking",rosters:"Rosters",matches:"Matches",settings:"Settings",lang:"Language",panel:"Panel",
  rank_sub:"Tap a team to see its games.",th_team:"Team",th_roster:"Roster",th_wl:"W / L",th_pts:"Points",no_teams:"No teams yet.",
  ros_sub:"Tap a team for its roster, then a player.",search:"Find a team or player",players_n:"Players: {n}",no_players:"Nobody here yet.",nothing:"Nothing found.",
@@ -171,7 +222,7 @@ en:{ranking:"Ranking",rosters:"Rosters",matches:"Matches",settings:"Settings",la
  del_title:"Delete",team_note:"(with its players and matches)",del_ask:"Delete? This can't be undone.",fin:"Enter score",fin_hint:"You're entering the result of a scheduled match. Once saved it moves to played.",cancel:"Cancel",
  saved:"Saved.",err:"Something went wrong.",load_err:"Couldn't load the data. Try refreshing in a minute.",captain:"Captain",base:"Starter",reserve:"Sub",match_n:"Match #{n}",soon_tag:"soon",
  disc:"Unofficial fan project. Not affiliated with Supercell.",
- tournaments:"Tournaments",tr_sub:"Where signups are open and what's already done.",now:"Current",past:"Past",prize:"Prize pool",start:"Starts",reg:"Sign up",st_open:"Signups open",st_live:"Live now",st_done:"Finished",no_tr:"No tournaments yet.",f_tour:"New tournament",status:"Status",contact_l:"Telegram to message",info_l:"Info",image_l:"Image (bracket or logo)",img_bad:"That image didn't work, try another.",rank:"Rank",rank_none:"Not set",trophies_l:"Rank",edit:"Edit",save2:"Save",edit_hint:"Editing: {name}",l_teams:"Teams",l_players:"Players",logo_l:"Logo (optional)"}};
+ tournaments:"Tournaments",tr_sub:"Where signups are open and what's already done.",now:"Current",past:"Past",prize:"Prize pool",start:"Starts",reg:"Sign up",st_open:"Signups open",st_live:"Live now",st_done:"Finished",no_tr:"No tournaments yet.",f_tour:"New tournament",status:"Status",contact_l:"Telegram to message",info_l:"Info",image_l:"Image (bracket or logo)",img_bad:"That image didn't work, try another.",rank:"Rank",rank_none:"Not set",trophies_l:"Rank",edit:"Edit",save2:"Save",edit_hint:"Editing: {name}",l_teams:"Teams",l_players:"Players",logo_l:"Logo (optional)",home:"Home",hero_reg:"Register",hero_more:"Details",hero_gen_t:"Brawl Stars tournaments",hero_gen_s:"Rankings, rosters and matches in one place.",hero_gen_b:"View ranking",starts_in:"Starts in",live_now:"Live now",tbd:"Coming soon",u_d:"days",u_h:"hrs",u_m:"min",u_s:"sec",stat_teams:"Teams",stat_matches:"Matches played",top_teams:"Top teams",all:"All",feat:"Featured"}};
 
 let lang = "ru"; try { lang = localStorage.getItem("lang") || "ru"; } catch {}
 if (!L[lang]) lang = "ru";
@@ -216,6 +267,35 @@ function teamStats() {
 const ranked = () => teamStats().sort((a, b) => b.w - a.w || a.l - b.l || a.name.localeCompare(b.name));
 
 /* ---------- страницы ---------- */
+let cdTimer;
+const HEX_ART = `<svg viewBox="0 0 200 200" class="hexart" aria-hidden="true"><g fill="none" stroke="#b79cff" stroke-width="2"><path opacity=".25" d="M100 4l83 48v96l-83 48-83-48V52z"/><path opacity=".5" d="M100 28l62 36v72l-62 36-62-36V64z"/><path d="M100 52l41 24v48l-41 24-41-24V76z" stroke-width="3"/><path d="M78 88l22 38 22-38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+const feat = () => { const a = DB.tournaments.filter(x => x.status !== "done"), o = a.filter(x => x.status === "open").sort((p, q) => (p.starts_at || "9").localeCompare(q.starts_at || "9")); return o[0] || a[0] || null; };
+function tickCd(target) {
+  const el = $("#cd"); if (!el) return;
+  const sec = Math.max(0, Math.floor((target - Date.now()) / 1000)), seg = (v, u) => `<span><b>${String(v).padStart(2, "0")}</b><i>${t(u)}</i></span>`;
+  el.innerHTML = seg(Math.floor(sec / 86400), "u_d") + seg(Math.floor(sec % 86400 / 3600), "u_h") + seg(Math.floor(sec % 3600 / 60), "u_m") + seg(sec % 60, "u_s");
+}
+function pageHome() {
+  const f = feat(), top = ranked().slice(0, 5), act = DB.tournaments.filter(x => x.status !== "done"), list = (act.length ? act : DB.tournaments).slice(0, 4);
+  const tg = f ? String(f.contact || "").trim().replace(/^@/, "") : "", ok = /^[A-Za-z0-9_]{3,32}$/.test(tg);
+  const target = f && f.status !== "live" && f.starts_at ? new Date(f.starts_at + "T00:00:00").getTime() : 0;
+  const meta = f ? [f.prize && `${t("prize")}: <b class="gold">${esc(f.prize)}</b>`, f.starts_at && fd(f.starts_at)].filter(Boolean).join(" • ") : t("hero_gen_s");
+  const cell = f && f.status === "live" ? `<div class="cdt live">${t("live_now")}</div>` : target ? `<div id="cd" class="cd"></div>` : `<div class="cdt">${f ? t("tbd") : "-"}</div>`;
+  const hc = x => `<a class="hcard" href="#/tournaments">${x.has_image ? `<img src="/api/img/${x.id}?v=${x.image_v}" alt="">` : `<span class="hico">${HEX_ART.replace("hexart", "")}</span>`}<div><b>${esc(x.name)}</b>${x.prize ? `<span class="gold">${esc(x.prize)}</span>` : ""}<span class="chip ${esc(x.status)}">${t("st_" + x.status)}</span></div></a>`;
+  const lb = top.length ? top.map((x, i) => `<div class="lbr" data-id="${x.id}"><span class="n">${i + 1}</span>${badge(x)}<b>${esc(x.name)}</b><span><span class="good">${x.w}</span> / <span class="bad">${x.l}</span></span></div>`).join("") : `<p class="muted pad">${t("no_teams")}</p>`;
+  view.innerHTML = `<section class="hero"><div>${f ? `<span class="chip ${esc(f.status)}">${t("st_" + f.status)}</span>` : ""}
+      <h1>${f ? esc(f.name) : t("hero_gen_t")}</h1><p class="hero-sub">${meta}</p>
+      <div class="cta"><a class="btn big" href="${f && ok ? "https://t.me/" + tg : f ? "#/tournaments" : "#/ranking"}"${f && ok ? ' target="_blank" rel="noopener"' : ""}>${f ? t("hero_reg") : t("hero_gen_b")} →</a>${f ? `<a class="btn ghost big" href="#/tournaments">${t("hero_more")}</a>` : ""}</div></div>
+    <div class="hero-art">${f && f.has_image ? `<img class="hero-img" src="/api/img/${f.id}?v=${f.image_v}" alt="">` : HEX_ART}</div></section>
+    <section class="statbar"><div class="st wide"><span class="lab">${t("starts_in")}</span>${cell}</div>
+      <div class="st"><span class="lab">${t("prize")}</span><div class="val gold">${f && f.prize ? esc(f.prize) : "-"}</div></div>
+      <div class="st"><span class="lab">${t("stat_teams")}</span><div class="val">${DB.teams.length}</div></div>
+      <div class="st"><span class="lab">${t("stat_matches")}</span><div class="val">${DB.matches.filter(x => !isSched(x)).length}</div></div></section>
+    <div class="hgrid"><section><div class="sech"><h2>${t("tournaments")}</h2><a href="#/tournaments">${t("all")} →</a></div>
+      ${list.length ? `<div class="hcards">${list.map(hc).join("")}</div>` : `<div class="empty">${t("no_tr")}</div>`}</section>
+      <section><div class="sech"><h2>${t("top_teams")}</h2><a href="#/ranking">${t("all")} →</a></div><div class="lb">${lb}</div></section></div>`;
+  if (target) { tickCd(target); cdTimer = setInterval(() => tickCd(target), 1000); }
+}
 function pageRanking() {
   const rows = ranked().map((x, i) => `<tr data-id="${x.id}"><td class="rank">${i + 1}</td>
     <td><button class="tbtn">${badge(x)}${esc(x.name)}</button></td>
@@ -312,7 +392,7 @@ function drawPanel() {
   else {
     const nm = id => esc(DB.teams.find(z => z.id === id)?.name);
     panel = `<div class="dhead"><span class="muted">${t("panel")}</span><button class="btn sm" id="logout">${t("logout")}</button></div><div class="msg" id="msg"></div>
-    <form class="card" data-a="addTeam"><h4>${t("f_team")}</h4><div class="two">${inp(t("name"), "name", "required maxlength=60")}${inp(t("color"), "color", 'type="color" value="#ff8a2a"')}</div>
+    <form class="card" data-a="addTeam"><h4>${t("f_team")}</h4><div class="two">${inp(t("name"), "name", "required maxlength=60")}${inp(t("color"), "color", 'type="color" value="#a384ff"')}</div>
       <label>${t("logo_l")}<input class="field" type="file" id="lfile" accept="image/*"></label><img class="prev" id="lprev" alt="" hidden><button class="btn">${t("add")}</button></form>
     <form class="card" data-a="addPlayer"><h4>${t("f_player")}</h4><label>${t("team")}${sel("team_id")}</label>
       <div class="two">${inp(t("nick"), "nick", "required maxlength=40")}${inp(t("tag"), "tag", 'placeholder="#ABC123" maxlength=20')}</div>
@@ -406,13 +486,13 @@ function compress(file, max = 1100) {
 /* ---------- события и маршруты ---------- */
 function applyLang() {
   document.documentElement.lang = lang;
-  document.querySelectorAll("#nav a").forEach(a => a.textContent = t(a.dataset.r));
+  document.querySelectorAll("#nav a").forEach(a => a.querySelector("span").textContent = t(a.dataset.r));
   $("#gtxt").textContent = t("settings"); $("#gear").setAttribute("aria-label", t("settings")); $("#disc").textContent = t("disc");
 }
 view.addEventListener("click", e => {
   const im = e.target.closest(".timg"); if (im) return openImg(im.dataset.img);
   const pl = e.target.closest(".player"); if (pl) return openPlayer(pl.dataset.id);
-  const tr = e.target.closest("tr[data-id]"); if (tr) return openTeam(tr.dataset.id);
+  const tr = e.target.closest("tr[data-id], .lbr[data-id]"); if (tr) return openTeam(tr.dataset.id);
   const tb = e.target.closest(".team-btn");
   if (tb) { const c = tb.closest(".team"); c.classList.toggle("open"); tb.setAttribute("aria-expanded", c.classList.contains("open")); }
 });
@@ -424,13 +504,15 @@ drawer.addEventListener("click", e => {
 });
 $("#gear").onclick = () => { drawPanel(); drawer.showModal(); };
 
-const routes = { ranking: pageRanking, rosters: pageRosters, matches: pageMatches, tournaments: pageTournaments };
+const routes = { home: pageHome, ranking: pageRanking, rosters: pageRosters, matches: pageMatches, tournaments: pageTournaments };
 function route() {
-  const r = location.hash.replace("#/", "") || "ranking", name = routes[r] ? r : "ranking";
+  clearInterval(cdTimer);
+  const r = location.hash.replace("#/", "") || "home", name = routes[r] ? r : "home";
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === name));
   routes[name]();
 }
 addEventListener("hashchange", route);
+$("#fav").href = $(".brand img").src;
 applyLang();
 load().then(ok => ok && route());
 </script>
