@@ -23,8 +23,8 @@ nav a:hover{background:var(--panel)}nav a.on{background:var(--panel2);color:var(
 .side small{margin-top:auto;color:#6d655e;padding:0 10px}
 main{padding:12px clamp(16px,4vw,56px) 64px;width:100%;min-width:0}
 #view,.top{max-width:1100px;margin-left:auto;margin-right:auto}
-.top{display:flex;justify-content:flex-end;padding:8px 0 4px}
-.gear{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--muted)}
+.top{height:48px}
+.gear{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:16px;z-index:7;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--muted)}
 .gear:hover{color:var(--ink);border-color:#5a4230}
 .head{margin:8px 0 20px}.head h2{font-size:clamp(28px,5vw,40px)}.head p{margin:6px 0 0;color:var(--muted)}
 .field{width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 12px;min-width:0}
@@ -96,8 +96,8 @@ label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:700}
 textarea.field{min-height:90px;resize:vertical}.prev{max-width:100%;max-height:160px;border-radius:8px;border:1px solid var(--line)}
 @media (max-width:720px){.tcard,.tcard.past{grid-template-columns:1fr}.tcard.past .timg{max-width:160px}}
 @media (max-width:720px){
-  .app{grid-template-columns:1fr}
-  .side{z-index:5;height:auto;flex-direction:column;align-items:stretch;gap:4px;padding:6px 12px 0;padding-top:calc(6px + env(safe-area-inset-top,0px));border-right:0;border-bottom:1px solid var(--line)}
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{align-self:start;z-index:5;height:auto;flex-direction:column;align-items:stretch;gap:4px;padding:6px 12px 0;padding-top:calc(6px + env(safe-area-inset-top,0px));border-right:0;border-bottom:1px solid var(--line)}
   .logo{font-size:17px;padding:0 0 0 2px;min-height:40px;display:flex;align-items:center;gap:6px}.logo br{display:none}
   nav{flex-direction:row;overflow-x:auto}nav a{flex:1;text-align:center;padding:9px 4px;font-size:13px;white-space:nowrap;border-left:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0}nav a.on{border-bottom-color:var(--hot)}
   .gear{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:12px;z-index:7;padding:9px 11px}.top{height:0;padding:0}
@@ -129,11 +129,10 @@ textarea.field{min-height:90px;resize:vertical}.prev{max-width:100%;max-height:1
 <dialog id="drawer" aria-label="Settings"></dialog>
 
 <script>
-const POINTS_WIN = 30, POINTS_LOSS = 0;   // очки за победу и поражение
 const LOC = { ru: "ru-RU", uk: "uk-UA", en: "en-GB" };
 const L = {
 ru:{ranking:"Рейтинг",rosters:"Ростеры",matches:"Матчи",settings:"Настройки",lang:"Язык",panel:"Панель",
- rank_sub:"За победу даём {n} очков. Нажми на команду, чтобы увидеть её игры.",th_team:"Команда",th_roster:"Состав",th_wl:"П / Пр",th_pts:"Очки",no_teams:"Команд пока нет.",
+ rank_sub:"Нажми на команду, чтобы увидеть её игры.",th_team:"Команда",th_roster:"Состав",th_wl:"П / Пр",th_pts:"Очки",no_teams:"Команд пока нет.",
  ros_sub:"Жми на команду, там состав. Потом на игрока.",search:"Найти команду или игрока",players_n:"Игроков: {n}",no_players:"Тут пока никого.",nothing:"Ничего не нашли.",
  m_sub:"Что уже сыграно и что впереди.",upcoming:"Скоро",played:"Сыграно",no_matches:"Матчей пока нет.",vs:"vs",
  role:"Роль",main:"Основной боец",trophies:"Кубки",games:"Игр у команды",wins:"Побед",losses:"Поражений",wr:"Винрейт команды: {n}%",
@@ -146,7 +145,7 @@ ru:{ranking:"Рейтинг",rosters:"Ростеры",matches:"Матчи",setti
  disc:"Неофициальный фан-проект. Не связан с Supercell.",
  tournaments:"Турниры",tr_sub:"Где идёт набор и что уже прошло.",now:"Актуальные",past:"Прошедшие",prize:"Призовой фонд",start:"Старт",reg:"Регистрация",st_open:"Идёт набор",st_live:"Идёт сейчас",st_done:"Завершён",no_tr:"Турниров пока нет.",f_tour:"Новый турнир",status:"Статус",contact_l:"Кому писать в Telegram",info_l:"Информация",image_l:"Картинка (сетка или логотип)",img_bad:"Картинка не подошла, попробуй другую.",rank:"Ранг",rank_none:"Не указан",trophies_l:"Ранг"},
 uk:{ranking:"Рейтинг",rosters:"Ростери",matches:"Матчі",settings:"Налаштування",lang:"Мова",panel:"Панель",
- rank_sub:"За перемогу даємо {n} очок. Натисни на команду, щоб побачити її ігри.",th_team:"Команда",th_roster:"Склад",th_wl:"П / Пр",th_pts:"Очки",no_teams:"Команд поки немає.",
+ rank_sub:"Натисни на команду, щоб побачити її ігри.",th_team:"Команда",th_roster:"Склад",th_wl:"П / Пр",th_pts:"Очки",no_teams:"Команд поки немає.",
  ros_sub:"Тисни на команду, там склад. Потім на гравця.",search:"Знайти команду або гравця",players_n:"Гравців: {n}",no_players:"Тут поки нікого.",nothing:"Нічого не знайшли.",
  m_sub:"Що вже зіграно і що попереду.",upcoming:"Незабаром",played:"Зіграно",no_matches:"Матчів поки немає.",vs:"vs",
  role:"Роль",main:"Основний боєць",trophies:"Кубки",games:"Ігор у команди",wins:"Перемог",losses:"Поразок",wr:"Вінрейт команди: {n}%",
@@ -159,7 +158,7 @@ uk:{ranking:"Рейтинг",rosters:"Ростери",matches:"Матчі",setti
  disc:"Неофіційний фан-проєкт. Не пов’язаний із Supercell.",
  tournaments:"Турніри",tr_sub:"Де йде набір і що вже минуло.",now:"Актуальні",past:"Минулі",prize:"Призовий фонд",start:"Старт",reg:"Реєстрація",st_open:"Іде набір",st_live:"Іде зараз",st_done:"Завершено",no_tr:"Турнірів поки немає.",f_tour:"Новий турнір",status:"Статус",contact_l:"Кому писати в Telegram",info_l:"Інформація",image_l:"Картинка (сітка або логотип)",img_bad:"Картинка не підійшла, спробуй іншу.",rank:"Ранг",rank_none:"Не вказано",trophies_l:"Ранг"},
 en:{ranking:"Ranking",rosters:"Rosters",matches:"Matches",settings:"Settings",lang:"Language",panel:"Panel",
- rank_sub:"A win gives {n} points. Tap a team to see its games.",th_team:"Team",th_roster:"Roster",th_wl:"W / L",th_pts:"Points",no_teams:"No teams yet.",
+ rank_sub:"Tap a team to see its games.",th_team:"Team",th_roster:"Roster",th_wl:"W / L",th_pts:"Points",no_teams:"No teams yet.",
  ros_sub:"Tap a team for its roster, then a player.",search:"Find a team or player",players_n:"Players: {n}",no_players:"Nobody here yet.",nothing:"Nothing found.",
  m_sub:"What's been played and what's coming.",upcoming:"Upcoming",played:"Played",no_matches:"No matches yet.",vs:"vs",
  role:"Role",main:"Main brawler",trophies:"Trophies",games:"Team games",wins:"Wins",losses:"Losses",wr:"Team win rate: {n}%",
@@ -199,7 +198,7 @@ async function load() {
 }
 
 function teamStats() {
-  const m = new Map(DB.teams.map(x => [x.id, { ...x, w: 0, l: 0, pts: 0, players: [], wins: [], losses: [], soon: [] }]));
+  const m = new Map(DB.teams.map(x => [x.id, { ...x, w: 0, l: 0, players: [], wins: [], losses: [], soon: [] }]));
   DB.players.forEach(p => m.get(p.team_id)?.players.push(p));
   DB.matches.forEach(x => {
     const a = m.get(x.team1), b = m.get(x.team2); if (!a || !b) return;
@@ -207,21 +206,21 @@ function teamStats() {
     if (x.score1 === x.score2) return;
     const [wn, ls] = x.score1 > x.score2 ? [a, b] : [b, a];
     const s = Math.max(x.score1, x.score2) + "-" + Math.min(x.score1, x.score2);
-    wn.w++; wn.pts += POINTS_WIN; ls.l++; ls.pts += POINTS_LOSS;
+    wn.w++; ls.l++;
     wn.wins.push({ o: ls, s, x }); ls.losses.push({ o: wn, s, x });
   });
   return [...m.values()];
 }
-const ranked = () => teamStats().sort((a, b) => b.pts - a.pts || b.w - a.w || a.l - b.l || a.name.localeCompare(b.name));
+const ranked = () => teamStats().sort((a, b) => b.w - a.w || a.l - b.l || a.name.localeCompare(b.name));
 
 /* ---------- страницы ---------- */
 function pageRanking() {
   const rows = ranked().map((x, i) => `<tr data-id="${x.id}"><td class="rank">${i + 1}</td>
     <td><button class="tbtn">${badge(x)}${esc(x.name)}</button></td>
     <td class="muted hide-m">${x.players.map(p => esc(p.nick)).join(", ")}</td>
-    <td><span class="good">${x.w}</span> / <span class="bad">${x.l}</span></td><td class="pts">${x.pts}</td></tr>`).join("");
-  view.innerHTML = `<div class="head"><h2>${t("ranking")}</h2><p>${t("rank_sub", { n: POINTS_WIN })}</p></div>` +
-    (rows ? `<div class="card scroll"><table><thead><tr><th>#</th><th>${t("th_team")}</th><th class="hide-m">${t("th_roster")}</th><th>${t("th_wl")}</th><th>${t("th_pts")}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="empty">${t("no_teams")}</div>`);
+    <td><span class="good">${x.w}</span> / <span class="bad">${x.l}</span></td></tr>`).join("");
+  view.innerHTML = `<div class="head"><h2>${t("ranking")}</h2><p>${t("rank_sub")}</p></div>` +
+    (rows ? `<div class="card scroll"><table><thead><tr><th>#</th><th>${t("th_team")}</th><th class="hide-m">${t("th_roster")}</th><th>${t("th_wl")}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="empty">${t("no_teams")}</div>`);
 }
 
 function pageRosters() {
@@ -282,7 +281,7 @@ function openTeam(id) {
   const rows = (arr, soon) => arr.length ? [...arr].sort(soon ? (a, b) => -dsc(a, b) : dsc).map(r =>
     `<div class="mrow"><span><b>${esc(r.o.name)}</b><small>${esc([fd(r.x.played_at), r.x.tournament].filter(Boolean).join(" · "))}</small></span><span class="sc${soon ? " soon" : ""}">${soon ? t("vs") : r.s}</span></div>`).join("") : `<p class="muted pad">${t("t_none")}</p>`;
   dlg.innerHTML = `<div class="dtop" style="border-top:4px solid ${esc(tm.color)}"><button class="x" data-close aria-label="X">×</button><h3>${esc(tm.name)}</h3>
-    <p><span class="good">${tm.w}</span> / <span class="bad">${tm.l}</span> · ${tm.pts} ${t("th_pts").toLowerCase()}</p></div>
+    <p><span class="good">${tm.w}</span> / <span class="bad">${tm.l}</span></p></div>
     <div class="cols"><section><h4 class="good">${t("t_wins")} (${tm.wins.length})</h4>${rows(tm.wins)}</section>
     <section><h4 class="bad">${t("t_losses")} (${tm.losses.length})</h4>${rows(tm.losses)}</section></div>
     ${tm.soon.length ? `<div class="cols" style="grid-template-columns:1fr;padding-top:0"><section><h4>${t("t_soon")}</h4>${rows(tm.soon, true)}</section></div>` : ""}`;
