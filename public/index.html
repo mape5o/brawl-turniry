@@ -141,6 +141,16 @@ label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:700}
 .dl{display:grid;gap:6px}.dl div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .dl h5{margin:18px 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
+/* анкета и заявки */
+.apform{padding:clamp(16px,3vw,26px);display:grid;gap:16px;max-width:760px}
+.aph{font-size:16px;margin:4px 0 -4px}.aprow{display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px;align-items:end}.aprow .prev{grid-column:1/-1}
+input[type=color].field{padding:3px;height:44px;cursor:pointer}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.apdone{padding:28px;max-width:560px;display:grid;gap:12px;justify-items:start}.apdone h2{font-size:26px}.apdone p{margin:0;color:var(--muted)}
+.app{padding:12px 14px;margin-bottom:10px;display:grid;gap:8px}.app .trow{margin:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.shots:empty{display:none}
+.shots figure{margin:0}.shots img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block}.shots figcaption{font-size:12px;color:var(--muted);margin-top:2px}
+.ah{margin:6px 0 8px}
 /* планшет */
 @media (max-width:1100px){
   .nav a{padding:8px 9px;font-size:12px;letter-spacing:.04em}.gear span{display:none}
@@ -160,7 +170,7 @@ label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:700}
   .tcard,.tcard.past{grid-template-columns:1fr}.tcard.past .timg{max-width:160px}
   th,td{padding:11px 8px}.match{padding:12px}
 }
-@media (max-width:560px){.cta .btn{flex:1}.st{padding:12px 12px}.lab{font-size:10px;letter-spacing:.08em}.cd{gap:12px}.cd b{font-size:24px}.val{font-size:20px}.two{grid-template-columns:1fr}}
+@media (max-width:560px){.aprow{grid-template-columns:1fr auto}.aprow label:nth-child(2){grid-column:1/-1;order:3}.aprow .prev{order:4}.cta .btn{flex:1}.st{padding:12px 12px}.lab{font-size:10px;letter-spacing:.08em}.cd{gap:12px}.cd b{font-size:24px}.val{font-size:20px}.two{grid-template-columns:1fr}}
 @media (pointer:coarse){.btn.sm{padding:8px 12px}.field{padding:12px}.langs button{padding:12px}.player{padding:13px 14px}}
 @media (prefers-reduced-motion:reduce){.slide,.chev,#drawer,.hcard,.chip.live::before{transition:none;animation:none}}
 </style>
@@ -196,7 +206,7 @@ ru:{ranking:"Рейтинг",rosters:"Ростеры",matches:"Матчи",setti
  del_title:"Удаление",team_note:"(и игроки с матчами)",del_ask:"Удалить? Назад не вернуть.",fin:"Внести счёт",fin_hint:"Вносишь результат запланированного матча. После записи он станет сыгранным.",cancel:"Отмена",
  saved:"Сохранено.",err:"Что-то пошло не так.",load_err:"Данные не загрузились. Обнови страницу через минуту.",captain:"Капитан",base:"Основа",reserve:"Запас",match_n:"Матч №{n}",soon_tag:"скоро",
  disc:"Неофициальный фан-проект. Не связан с Supercell.",
- tournaments:"Турниры",tr_sub:"Где идёт набор и что уже прошло.",now:"Актуальные",past:"Прошедшие",prize:"Призовой фонд",start:"Старт",reg:"Регистрация",st_open:"Идёт набор",st_live:"Идёт сейчас",st_done:"Завершён",no_tr:"Турниров пока нет.",f_tour:"Новый турнир",status:"Статус",contact_l:"Кому писать в Telegram",info_l:"Информация",image_l:"Картинка (сетка или логотип)",img_bad:"Картинка не подошла, попробуй другую.",rank:"Ранг",rank_none:"Не указан",trophies_l:"Ранг",edit:"Изменить",save2:"Сохранить",edit_hint:"Правка: {name}",l_teams:"Команды",l_players:"Игроки",logo_l:"Логотип (по желанию)",home:"Главная",hero_reg:"Регистрация",hero_more:"Подробнее",hero_gen_t:"Турниры по Brawl Stars",hero_gen_s:"Рейтинг, составы и матчи в одном месте.",hero_gen_b:"Смотреть рейтинг",starts_in:"До старта",live_now:"Идёт сейчас",tbd:"Скоро объявим",u_d:"дн",u_h:"ч",u_m:"мин",u_s:"сек",stat_teams:"Команд",stat_matches:"Матчей сыграно",top_teams:"Топ команд",all:"Все",feat:"Главный турнир"},
+ tournaments:"Турниры",tr_sub:"Где идёт набор и что уже прошло.",now:"Актуальные",past:"Прошедшие",prize:"Призовой фонд",start:"Старт",reg:"Регистрация",st_open:"Идёт набор",st_live:"Идёт сейчас",st_done:"Завершён",no_tr:"Турниров пока нет.",f_tour:"Новый турнир",status:"Статус",contact_l:"Кому писать в Telegram",info_l:"Информация",image_l:"Картинка (сетка или логотип)",img_bad:"Картинка не подошла, попробуй другую.",rank:"Ранг",rank_none:"Не указан",trophies_l:"Ранг",edit:"Изменить",save2:"Сохранить",edit_hint:"Правка: {name}",l_teams:"Команды",l_players:"Игроки",logo_l:"Логотип (по желанию)",home:"Главная",hero_reg:"Регистрация",hero_more:"Подробнее",hero_gen_t:"Турниры по Brawl Stars",hero_gen_s:"Рейтинг, составы и матчи в одном месте.",hero_gen_b:"Смотреть рейтинг",starts_in:"До старта",live_now:"Идёт сейчас",tbd:"Скоро объявим",u_d:"дн",u_h:"ч",u_m:"мин",u_s:"сек",stat_teams:"Команд",stat_matches:"Матчей сыграно",top_teams:"Топ команд",all:"Все",feat:"Главный турнир",apply:"Регистрация команды",apply_btn:"Зарегистрировать команду",apply_sub:"Заполни анкету. Организатор проверит её и добавит команду на сайт.",ap_name:"Название команды",ap_color:"Цвет команды",ap_logo:"Логотип (необязательно)",ap_contact:"Telegram для связи",ap_err_tg:"Укажи свой Telegram, например @username.",ap_players:"Игроки",ap_nick:"Ник в игре",ap_shot:"Скриншот профиля",ap_add:"Добавить игрока",ap_cap:"Капитан",ap_cap_pick:"Выбери капитана",ap_send:"Отправить заявку",ap_sending:"Отправляем...",ap_done_t:"Заявка отправлена",ap_done_s:"Организатор посмотрит её и свяжется с тобой. Следи за сайтом и Telegram.",ap_again:"Подать ещё одну",ap_err_name:"Напиши название команды.",ap_err_nick:"У каждого игрока нужен ник.",ap_err_shot:"У каждого игрока нужен скриншот профиля.",ap_err_dup:"Ники игроков не должны повторяться.",ap_err_cap:"Выбери капитана.",ap_err_img:"Картинка не подошла. Попробуй другую.",ap_err_send:"Не получилось отправить. Попробуй ещё раз чуть позже.",ap_err_many:"Слишком много заявок подряд. Подожди немного.",rem:"Убрать",apps:"Заявки",apps_none:"Новых заявок нет.",app_accept:"Принять",app_reject:"Отклонить",app_shots:"Показать скриншоты",app_cap:"Капитан: {n}",app_acc_ask:"Принять заявку? Команда и игроки добавятся на сайт.",app_rej_ask:"Отклонить и удалить заявку?",app_logo:"Логотип"},
 uk:{ranking:"Рейтинг",rosters:"Ростери",matches:"Матчі",settings:"Налаштування",lang:"Мова",panel:"Панель",
  rank_sub:"Натисни на команду, щоб побачити її ігри.",th_team:"Команда",th_roster:"Склад",th_wl:"П / Пр",th_pts:"Очки",no_teams:"Команд поки немає.",
  ros_sub:"Тисни на команду, там склад. Потім на гравця.",search:"Знайти команду або гравця",players_n:"Гравців: {n}",no_players:"Тут поки нікого.",nothing:"Нічого не знайшли.",
@@ -209,7 +219,7 @@ uk:{ranking:"Рейтинг",rosters:"Ростери",matches:"Матчі",setti
  del_title:"Видалення",team_note:"(і гравці з матчами)",del_ask:"Видалити? Назад не повернути.",fin:"Внести рахунок",fin_hint:"Вносиш результат запланованого матчу. Після запису він стане зіграним.",cancel:"Скасувати",
  saved:"Збережено.",err:"Щось пішло не так.",load_err:"Дані не завантажились. Онови сторінку за хвилину.",captain:"Капітан",base:"Основа",reserve:"Запас",match_n:"Матч №{n}",soon_tag:"скоро",
  disc:"Неофіційний фан-проєкт. Не пов’язаний із Supercell.",
- tournaments:"Турніри",tr_sub:"Де йде набір і що вже минуло.",now:"Актуальні",past:"Минулі",prize:"Призовий фонд",start:"Старт",reg:"Реєстрація",st_open:"Іде набір",st_live:"Іде зараз",st_done:"Завершено",no_tr:"Турнірів поки немає.",f_tour:"Новий турнір",status:"Статус",contact_l:"Кому писати в Telegram",info_l:"Інформація",image_l:"Картинка (сітка або логотип)",img_bad:"Картинка не підійшла, спробуй іншу.",rank:"Ранг",rank_none:"Не вказано",trophies_l:"Ранг",edit:"Змінити",save2:"Зберегти",edit_hint:"Правка: {name}",l_teams:"Команди",l_players:"Гравці",logo_l:"Логотип (за бажанням)",home:"Головна",hero_reg:"Реєстрація",hero_more:"Докладніше",hero_gen_t:"Турніри з Brawl Stars",hero_gen_s:"Рейтинг, склади та матчі в одному місці.",hero_gen_b:"Дивитись рейтинг",starts_in:"До старту",live_now:"Іде зараз",tbd:"Скоро оголосимо",u_d:"дн",u_h:"год",u_m:"хв",u_s:"с",stat_teams:"Команд",stat_matches:"Матчів зіграно",top_teams:"Топ команд",all:"Усі",feat:"Головний турнір"},
+ tournaments:"Турніри",tr_sub:"Де йде набір і що вже минуло.",now:"Актуальні",past:"Минулі",prize:"Призовий фонд",start:"Старт",reg:"Реєстрація",st_open:"Іде набір",st_live:"Іде зараз",st_done:"Завершено",no_tr:"Турнірів поки немає.",f_tour:"Новий турнір",status:"Статус",contact_l:"Кому писати в Telegram",info_l:"Інформація",image_l:"Картинка (сітка або логотип)",img_bad:"Картинка не підійшла, спробуй іншу.",rank:"Ранг",rank_none:"Не вказано",trophies_l:"Ранг",edit:"Змінити",save2:"Зберегти",edit_hint:"Правка: {name}",l_teams:"Команди",l_players:"Гравці",logo_l:"Логотип (за бажанням)",home:"Головна",hero_reg:"Реєстрація",hero_more:"Докладніше",hero_gen_t:"Турніри з Brawl Stars",hero_gen_s:"Рейтинг, склади та матчі в одному місці.",hero_gen_b:"Дивитись рейтинг",starts_in:"До старту",live_now:"Іде зараз",tbd:"Скоро оголосимо",u_d:"дн",u_h:"год",u_m:"хв",u_s:"с",stat_teams:"Команд",stat_matches:"Матчів зіграно",top_teams:"Топ команд",all:"Усі",feat:"Головний турнір",apply:"Реєстрація команди",apply_btn:"Зареєструвати команду",apply_sub:"Заповни анкету. Організатор перевірить її й додасть команду на сайт.",ap_name:"Назва команди",ap_color:"Колір команди",ap_logo:"Логотип (необов’язково)",ap_contact:"Telegram для зв’язку",ap_err_tg:"Вкажи свій Telegram, наприклад @username.",ap_players:"Гравці",ap_nick:"Нік у грі",ap_shot:"Скриншот профілю",ap_add:"Додати гравця",ap_cap:"Капітан",ap_cap_pick:"Обери капітана",ap_send:"Надіслати заявку",ap_sending:"Надсилаємо...",ap_done_t:"Заявку надіслано",ap_done_s:"Організатор подивиться її й зв’яжеться з тобою. Стеж за сайтом і Telegram.",ap_again:"Подати ще одну",ap_err_name:"Напиши назву команди.",ap_err_nick:"У кожного гравця потрібен нік.",ap_err_shot:"У кожного гравця потрібен скриншот профілю.",ap_err_dup:"Ніки гравців не повинні повторюватись.",ap_err_cap:"Обери капітана.",ap_err_img:"Картинка не підійшла. Спробуй іншу.",ap_err_send:"Не вдалося надіслати. Спробуй ще раз трохи пізніше.",ap_err_many:"Забагато заявок поспіль. Зачекай трохи.",rem:"Прибрати",apps:"Заявки",apps_none:"Нових заявок немає.",app_accept:"Прийняти",app_reject:"Відхилити",app_shots:"Показати скриншоти",app_cap:"Капітан: {n}",app_acc_ask:"Прийняти заявку? Команда й гравці додадуться на сайт.",app_rej_ask:"Відхилити й видалити заявку?",app_logo:"Логотип"},
 en:{ranking:"Ranking",rosters:"Rosters",matches:"Matches",settings:"Settings",lang:"Language",panel:"Panel",
  rank_sub:"Tap a team to see its games.",th_team:"Team",th_roster:"Roster",th_wl:"W / L",th_pts:"Points",no_teams:"No teams yet.",
  ros_sub:"Tap a team for its roster, then a player.",search:"Find a team or player",players_n:"Players: {n}",no_players:"Nobody here yet.",nothing:"Nothing found.",
@@ -222,7 +232,7 @@ en:{ranking:"Ranking",rosters:"Rosters",matches:"Matches",settings:"Settings",la
  del_title:"Delete",team_note:"(with its players and matches)",del_ask:"Delete? This can't be undone.",fin:"Enter score",fin_hint:"You're entering the result of a scheduled match. Once saved it moves to played.",cancel:"Cancel",
  saved:"Saved.",err:"Something went wrong.",load_err:"Couldn't load the data. Try refreshing in a minute.",captain:"Captain",base:"Starter",reserve:"Sub",match_n:"Match #{n}",soon_tag:"soon",
  disc:"Unofficial fan project. Not affiliated with Supercell.",
- tournaments:"Tournaments",tr_sub:"Where signups are open and what's already done.",now:"Current",past:"Past",prize:"Prize pool",start:"Starts",reg:"Sign up",st_open:"Signups open",st_live:"Live now",st_done:"Finished",no_tr:"No tournaments yet.",f_tour:"New tournament",status:"Status",contact_l:"Telegram to message",info_l:"Info",image_l:"Image (bracket or logo)",img_bad:"That image didn't work, try another.",rank:"Rank",rank_none:"Not set",trophies_l:"Rank",edit:"Edit",save2:"Save",edit_hint:"Editing: {name}",l_teams:"Teams",l_players:"Players",logo_l:"Logo (optional)",home:"Home",hero_reg:"Register",hero_more:"Details",hero_gen_t:"Brawl Stars tournaments",hero_gen_s:"Rankings, rosters and matches in one place.",hero_gen_b:"View ranking",starts_in:"Starts in",live_now:"Live now",tbd:"Coming soon",u_d:"days",u_h:"hrs",u_m:"min",u_s:"sec",stat_teams:"Teams",stat_matches:"Matches played",top_teams:"Top teams",all:"All",feat:"Featured"}};
+ tournaments:"Tournaments",tr_sub:"Where signups are open and what's already done.",now:"Current",past:"Past",prize:"Prize pool",start:"Starts",reg:"Sign up",st_open:"Signups open",st_live:"Live now",st_done:"Finished",no_tr:"No tournaments yet.",f_tour:"New tournament",status:"Status",contact_l:"Telegram to message",info_l:"Info",image_l:"Image (bracket or logo)",img_bad:"That image didn't work, try another.",rank:"Rank",rank_none:"Not set",trophies_l:"Rank",edit:"Edit",save2:"Save",edit_hint:"Editing: {name}",l_teams:"Teams",l_players:"Players",logo_l:"Logo (optional)",home:"Home",hero_reg:"Register",hero_more:"Details",hero_gen_t:"Brawl Stars tournaments",hero_gen_s:"Rankings, rosters and matches in one place.",hero_gen_b:"View ranking",starts_in:"Starts in",live_now:"Live now",tbd:"Coming soon",u_d:"days",u_h:"hrs",u_m:"min",u_s:"sec",stat_teams:"Teams",stat_matches:"Matches played",top_teams:"Top teams",all:"All",feat:"Featured",apply:"Team registration",apply_btn:"Register a team",apply_sub:"Fill in the form. The organizer will check it and add your team to the site.",ap_name:"Team name",ap_color:"Team color",ap_logo:"Logo (optional)",ap_contact:"Telegram to reach you",ap_err_tg:"Enter your Telegram, e.g. @username.",ap_players:"Players",ap_nick:"In-game nickname",ap_shot:"Profile screenshot",ap_add:"Add player",ap_cap:"Captain",ap_cap_pick:"Pick a captain",ap_send:"Send application",ap_sending:"Sending...",ap_done_t:"Application sent",ap_done_s:"The organizer will look it over and get in touch. Keep an eye on the site and Telegram.",ap_again:"Send another",ap_err_name:"Enter a team name.",ap_err_nick:"Every player needs a nickname.",ap_err_shot:"Every player needs a profile screenshot.",ap_err_dup:"Player nicknames must be different.",ap_err_cap:"Pick a captain.",ap_err_img:"That image didn't work. Try another.",ap_err_send:"Couldn't send it. Please try again a bit later.",ap_err_many:"Too many applications in a row. Wait a little.",rem:"Remove",apps:"Applications",apps_none:"No new applications.",app_accept:"Accept",app_reject:"Reject",app_shots:"Show screenshots",app_cap:"Captain: {n}",app_acc_ask:"Accept this application? The team and players will be added to the site.",app_rej_ask:"Reject and delete this application?",app_logo:"Logo"}};
 
 let lang = "ru"; try { lang = localStorage.getItem("lang") || "ru"; } catch {}
 if (!L[lang]) lang = "ru";
@@ -285,7 +295,7 @@ function pageHome() {
   const lb = top.length ? top.map((x, i) => `<div class="lbr" data-id="${x.id}"><span class="n">${i + 1}</span>${badge(x)}<b>${esc(x.name)}</b><span><span class="good">${x.w}</span> / <span class="bad">${x.l}</span></span></div>`).join("") : `<p class="muted pad">${t("no_teams")}</p>`;
   view.innerHTML = `<section class="hero"><div>${f ? `<span class="chip ${esc(f.status)}">${t("st_" + f.status)}</span>` : ""}
       <h1>${f ? esc(f.name) : t("hero_gen_t")}</h1><p class="hero-sub">${meta}</p>
-      <div class="cta"><a class="btn big" href="${f && ok ? "https://t.me/" + tg : f ? "#/tournaments" : "#/ranking"}"${f && ok ? ' target="_blank" rel="noopener"' : ""}>${f ? t("hero_reg") : t("hero_gen_b")} →</a>${f ? `<a class="btn ghost big" href="#/tournaments">${t("hero_more")}</a>` : ""}</div></div>
+      <div class="cta"><a class="btn big" href="#/apply">${t("apply_btn")} →</a><a class="btn ghost big" href="${f ? "#/tournaments" : "#/ranking"}">${f ? t("hero_more") : t("hero_gen_b")}</a></div></div>
     <div class="hero-art">${f && f.has_image ? `<img class="hero-img" src="/api/img/${f.id}?v=${f.image_v}" alt="">` : HEX_ART}</div></section>
     <section class="statbar"><div class="st wide"><span class="lab">${t("starts_in")}</span>${cell}</div>
       <div class="st"><span class="lab">${t("prize")}</span><div class="val gold">${f && f.prize ? esc(f.prize) : "-"}</div></div>
@@ -306,7 +316,7 @@ function pageRanking() {
 }
 
 function pageRosters() {
-  view.innerHTML = `<div class="head"><h2>${t("rosters")}</h2><p>${t("ros_sub")}</p></div>
+  view.innerHTML = `<div class="head"><h2>${t("rosters")}</h2><p>${t("ros_sub")}</p><div style="margin-top:12px">${applyBtn()}</div></div>
     <input class="field search" id="q" type="search" placeholder="${t("search")}" aria-label="${t("search")}" value="${esc(query)}"><div id="teams"></div>`;
   $("#q").addEventListener("input", e => { query = e.target.value; drawTeams(); });
   drawTeams();
@@ -350,11 +360,108 @@ function tCard(x, past) {
 }
 function pageTournaments() {
   const act = DB.tournaments.filter(x => x.status !== "done"), past = DB.tournaments.filter(x => x.status === "done");
-  view.innerHTML = `<div class="head"><h2>${t("tournaments")}</h2><p>${t("tr_sub")}</p></div>` + (DB.tournaments.length
+  view.innerHTML = `<div class="head"><h2>${t("tournaments")}</h2><p>${t("tr_sub")}</p><div style="margin-top:12px">${applyBtn()}</div></div>` + (DB.tournaments.length
     ? (act.length ? `<h3 class="sec">${t("now")}</h3>` + act.map(x => tCard(x)).join("") : "") + (past.length ? `<h3 class="shelf">${t("past")}</h3>` + past.map(x => tCard(x, true)).join("") : "")
     : `<div class="empty">${t("no_tr")}</div>`);
 }
 function openImg(id) { $("#imgd").innerHTML = `<button class="x" data-close aria-label="X" style="z-index:1">×</button><img class="bigimg" src="/api/img/${id}" alt="">`; $("#imgd").showModal(); }
+
+/* ---------- заявка команды ---------- */
+const applyBtn = () => `<a class="btn" href="#/apply">${t("apply_btn")}</a>`;
+let ap = null, apDone = false;
+const apNew = () => ({ name: "", color: "#a384ff", contact: "", logo: null, cap: -1, players: [0, 1, 2].map(() => ({ nick: "", shot: null })) });
+function fillCap() {
+  const sl = $("#apcap"); if (!sl) return;
+  sl.innerHTML = `<option value="-1">${t("ap_cap_pick")}</option>` + ap.players.map((p, i) => p.nick.trim() ? `<option value="${i}"${ap.cap === i ? " selected" : ""}>${esc(p.nick.trim())}</option>` : "").join("");
+}
+function pageApply() {
+  if (apDone) {
+    view.innerHTML = `<div class="card apdone"><h2>${t("ap_done_t")}</h2><p>${t("ap_done_s")}</p><div class="cta"><a class="btn" href="#/home">${t("home")}</a><button class="btn ghost" id="apagain">${t("ap_again")}</button></div></div>`;
+    $("#apagain").onclick = () => { ap = apNew(); apDone = false; pageApply(); }; return;
+  }
+  if (!ap) ap = apNew();
+  const rows = ap.players.map((p, i) => `<div class="aprow"><label>${t("ap_nick")} *<input class="field" data-nick="${i}" maxlength="40" value="${esc(p.nick)}"></label>
+    <label>${t("ap_shot")} *<input class="field" type="file" accept="image/*" data-shot="${i}"></label>
+    <button type="button" class="btn sm del" data-rm="${i}" aria-label="${t("rem")}"${ap.players.length <= 1 ? " disabled" : ""}>×</button>${p.shot ? `<img class="prev" src="${p.shot}" alt="">` : ""}</div>`).join("");
+  view.innerHTML = `<div class="head"><h2>${t("apply")}</h2><p>${t("apply_sub")}</p></div>
+  <form class="card apform" id="apf" novalidate>
+    <div class="two"><label>${t("ap_name")} *<input class="field" id="apname" maxlength="40" value="${esc(ap.name)}"></label><label>${t("ap_color")}<input class="field" id="apcolor" type="color" value="${esc(ap.color)}"></label></div>
+    <div class="two"><label>${t("ap_logo")}<input class="field" id="aplogo" type="file" accept="image/*"></label><label>${t("ap_contact")} *<input class="field" id="apcontact" maxlength="40" placeholder="@username" value="${esc(ap.contact)}"></label></div>
+    ${ap.logo ? `<img class="prev" src="${ap.logo}" alt="">` : ""}
+    <h4 class="aph">${t("ap_players")}</h4>${rows}
+    <button type="button" class="btn ghost" id="apadd"${ap.players.length >= 8 ? " disabled" : ""}>+ ${t("ap_add")}</button>
+    <label>${t("ap_cap")} *<select class="field" id="apcap"></select></label>
+    <input class="hp" id="aphp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="msg bad" id="apmsg"></div><button class="btn big" id="apsend">${t("ap_send")}</button></form>`;
+  fillCap();
+  const f = $("#apf"), say = m => { $("#apmsg").textContent = m; };
+  f.addEventListener("input", e => {
+    const el = e.target;
+    if (el.dataset.nick != null) { ap.players[el.dataset.nick].nick = el.value; fillCap(); }
+    else if (el.id === "apname") ap.name = el.value; else if (el.id === "apcolor") ap.color = el.value; else if (el.id === "apcontact") ap.contact = el.value;
+  });
+  f.addEventListener("change", async e => {
+    const el = e.target; say("");
+    if (el.id === "apcap") ap.cap = +el.value;
+    else if (el.id === "aplogo") { ap.logo = el.files[0] ? await compress(el.files[0], 256, 250000) : null; if (el.files[0] && !ap.logo) say(t("ap_err_img")); pageApply(); }
+    else if (el.dataset.shot != null) {
+      const d = el.files[0] ? await compress(el.files[0], 1000, 280000) : null; if (el.files[0] && !d) say(t("ap_err_img"));
+      ap.players[el.dataset.shot].shot = d; const row = el.closest(".aprow"); let pv = row.querySelector(".prev");
+      if (d) { if (!pv) { pv = document.createElement("img"); pv.className = "prev"; pv.alt = ""; row.appendChild(pv); } pv.src = d; } else if (pv) pv.remove();
+    }
+  });
+  f.addEventListener("click", e => {
+    const b = e.target.closest("[data-rm], #apadd"); if (!b) return;
+    if (b.id === "apadd") ap.players.push({ nick: "", shot: null });
+    else { const i = +b.dataset.rm; ap.players.splice(i, 1); ap.cap = ap.cap === i ? -1 : ap.cap > i ? ap.cap - 1 : ap.cap; }
+    pageApply();
+  });
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const nicks = ap.players.map(p => p.nick.trim());
+    if (ap.name.trim().length < 2) return say(t("ap_err_name"));
+    const tg = ap.contact.trim().replace(/^(https?:\/\/)?t\.me\//i, "").replace(/^@/, "");
+    if (!/^[A-Za-z0-9_]{5,32}$/.test(tg)) return say(t("ap_err_tg"));
+    if (nicks.some(n => !n)) return say(t("ap_err_nick"));
+    if (new Set(nicks.map(n => n.toLowerCase())).size !== nicks.length) return say(t("ap_err_dup"));
+    if (ap.players.some(p => !p.shot)) return say(t("ap_err_shot"));
+    if (ap.cap < 0 || ap.cap >= nicks.length) return say(t("ap_err_cap"));
+    const btn = $("#apsend"); btn.disabled = true; btn.textContent = t("ap_sending"); say("");
+    try {
+      const r = await fetch("/api/apply", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: ap.name.trim(), color: ap.color, contact: "@" + tg, logo: ap.logo || "", captain: ap.cap, website: $("#aphp").value, players: ap.players.map((p, i) => ({ nick: nicks[i], shot: p.shot })) }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { ap = null; apDone = true; pageApply(); return; }
+      say(r.status === 429 ? t("ap_err_many") : t("ap_err_send"));
+    } catch { say(t("ap_err_send")); }
+    btn.disabled = false; btn.textContent = t("ap_send");
+  });
+}
+
+/* ---------- заявки в панели ---------- */
+async function adminImg(url) {
+  try { const r = await fetch(url, { headers: { "x-admin-password": pass } }); return r.ok ? URL.createObjectURL(await r.blob()) : ""; } catch { return ""; }
+}
+async function loadApps() {
+  if (!$("#apps")) return;
+  const r = await adminCall({ action: "listApps" }), box = $("#apps");
+  if (!r.ok || !box) return;
+  const card = a => `<div class="card app"><div class="trow"><span class="badge" style="width:14px;height:14px;background:${esc(a.color)}"></span><b>${esc(a.name)}</b><span class="muted">${fd(String(a.created_at).slice(0, 10))}</span></div>
+    <div class="muted">${t("app_cap", { n: esc(a.players.find(p => p.pos === a.captain)?.nick || "-") })}${a.contact ? " · " + esc(a.contact) : ""}</div>
+    <div>${a.players.map(p => `<span class="rk">${esc(p.nick)}</span>`).join(" ")}</div><div class="shots" id="sh${a.id}"></div>
+    <div class="trow"><button class="btn" data-ok="${a.id}">${t("app_accept")}</button><button class="btn sm" data-shots="${a.id}">${t("app_shots")}</button><button class="btn sm del" data-no="${a.id}">${t("app_reject")}</button></div></div>`;
+  box.innerHTML = `<h4 class="ah">${t("apps")} (${r.apps.length})</h4>` + (r.apps.length ? r.apps.map(card).join("") : `<p class="muted pad">${t("apps_none")}</p>`);
+  box.onclick = async e => {
+    const sh = e.target.closest("[data-shots]"), ok = e.target.closest("[data-ok]"), no = e.target.closest("[data-no]"), im = e.target.closest(".shots img");
+    if (sh) {
+      const a = r.apps.find(z => z.id == sh.dataset.shots), c = $("#sh" + a.id); c.innerHTML = ""; sh.disabled = true;
+      const add = async (url, cap) => { const u = await adminImg(url); if (u) c.insertAdjacentHTML("beforeend", `<figure><img src="${u}" alt=""><figcaption>${esc(cap)}</figcaption></figure>`); };
+      if (a.has_logo) await add("/api/applogo/" + a.id, t("app_logo"));
+      for (const p of a.players) await add("/api/shot/" + p.id, p.nick);
+    } else if (im) { $("#imgd").innerHTML = `<button class="x" data-close aria-label="X" style="z-index:1">×</button><img class="bigimg" src="${im.src}" alt="">`; $("#imgd").showModal(); }
+    else if (ok && confirm(t("app_acc_ask"))) await send({ action: "acceptApp", id: ok.dataset.ok });
+    else if (no && confirm(t("app_rej_ask"))) await send({ action: "rejectApp", id: no.dataset.no });
+  };
+}
 
 /* ---------- карточки ---------- */
 function openTeam(id) {
@@ -392,6 +499,7 @@ function drawPanel() {
   else {
     const nm = id => esc(DB.teams.find(z => z.id === id)?.name);
     panel = `<div class="dhead"><span class="muted">${t("panel")}</span><button class="btn sm" id="logout">${t("logout")}</button></div><div class="msg" id="msg"></div>
+    <div id="apps"></div>
     <form class="card" data-a="addTeam"><h4>${t("f_team")}</h4><div class="two">${inp(t("name"), "name", "required maxlength=60")}${inp(t("color"), "color", 'type="color" value="#a384ff"')}</div>
       <label>${t("logo_l")}<input class="field" type="file" id="lfile" accept="image/*"></label><img class="prev" id="lprev" alt="" hidden><button class="btn">${t("add")}</button></form>
     <form class="card" data-a="addPlayer"><h4>${t("f_player")}</h4><label>${t("team")}${sel("team_id")}</label>
@@ -451,6 +559,7 @@ function drawPanel() {
       f.insertAdjacentHTML("beforeend", `<button type="button" class="btn ghost" id="nocancel">${t("cancel")}</button>`);
       $("#nocancel").onclick = () => { editing = null; drawPanel(); };
     } else editing = null;
+    loadApps();
     drawer.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { editing = { t: b.dataset.edit, id: +b.dataset.id }; finishId = null; tImg = lImg = null; drawPanel(); drawer.querySelector(`form[data-a="${editKey()}"]`)?.scrollIntoView({ block: "center" }); });
     drawer.querySelectorAll("[data-st]").forEach(z => z.onchange = () => send({ action: "setStatus", id: z.dataset.st, status: z.value }));
     drawer.querySelectorAll("[data-fin]").forEach(b => b.onclick = () => { editing = null; finishId = +b.dataset.fin; drawPanel(); const x = DB.matches.find(z => z.id === finishId), f = $("#fm");
@@ -470,14 +579,14 @@ async function send(body, fin) {
   $("#msg").className = "msg bad"; $("#msg").textContent = r.error || t("err");
 }
 
-function compress(file, max = 1100) {
+function compress(file, max = 1100, limit = 690000) {
   return new Promise(res => {
     const img = new Image(), u = URL.createObjectURL(file);
     img.onload = () => {
       const go = (max, q) => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); let d = c.toDataURL("image/webp", q); return d.startsWith("data:image/webp") ? d : c.toDataURL("image/jpeg", q); };
-      let d = go(max, .82); if (d.length > 650000) d = go(max * .7, .7);
-      URL.revokeObjectURL(u); res(d.length > 690000 ? null : d);
+      let d = go(max, .8); for (const k of [.75, .55]) if (d.length > limit) d = go(max * k, .65);
+      URL.revokeObjectURL(u); res(d.length > limit ? null : d);
     };
     img.onerror = () => res(null); img.src = u;
   });
@@ -504,9 +613,9 @@ drawer.addEventListener("click", e => {
 });
 $("#gear").onclick = () => { drawPanel(); drawer.showModal(); };
 
-const routes = { home: pageHome, ranking: pageRanking, rosters: pageRosters, matches: pageMatches, tournaments: pageTournaments };
+const routes = { home: pageHome, apply: pageApply, ranking: pageRanking, rosters: pageRosters, matches: pageMatches, tournaments: pageTournaments };
 function route() {
-  clearInterval(cdTimer);
+  clearInterval(cdTimer); if (location.hash !== "#/apply") apDone = false;
   const r = location.hash.replace("#/", "") || "home", name = routes[r] ? r : "home";
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === name));
   routes[name]();
