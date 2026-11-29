@@ -37,7 +37,7 @@ th{color:var(--muted);font-size:13px;font-weight:700}tr:last-child td{border-bot
 tr[data-id]{cursor:pointer}tr[data-id]:hover{background:var(--panel2)}
 .rank{font-family:"Russo One",sans-serif;color:var(--hot);width:44px}
 .tbtn{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-weight:800;text-align:left}
-.badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:"Russo One",sans-serif;color:#fff;flex:none}
+.badge{overflow:hidden;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:"Russo One",sans-serif;color:#fff;flex:none}
 .pts{font-family:"Russo One",sans-serif;font-size:18px}
 .muted{color:var(--muted)}.good{color:var(--good)}.bad{color:var(--bad)}.pad{padding:8px 4px;margin:0}
 .team{margin-bottom:10px;overflow:hidden}
@@ -81,6 +81,8 @@ label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:700}
 .btn.sm.del{color:var(--bad)}.btn.ghost{background:none;border:1px solid var(--line);color:var(--muted)}
 .msg{min-height:1.4em;font-weight:700}.hint{background:var(--panel2);border-left:3px solid var(--hot);padding:8px 12px;border-radius:8px;font-size:14px}
 .dl{display:grid;gap:6px}.dl div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.badge.logo{background:var(--panel2)}.badge img{width:100%;height:100%;object-fit:contain;border-radius:inherit;display:block}
+.dl h5{margin:18px 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .tcard{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px;margin-bottom:12px;align-items:start}
 .tcard.past{grid-template-columns:110px 1fr;opacity:.78;padding:10px 14px}.tcard.noimg{grid-template-columns:1fr}
 .timg{padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel2);overflow:hidden;display:block;width:100%}.timg img{display:block;width:100%;height:auto}
@@ -143,7 +145,7 @@ ru:{ranking:"Рейтинг",rosters:"Ростеры",matches:"Матчи",setti
  del_title:"Удаление",team_note:"(и игроки с матчами)",del_ask:"Удалить? Назад не вернуть.",fin:"Внести счёт",fin_hint:"Вносишь результат запланированного матча. После записи он станет сыгранным.",cancel:"Отмена",
  saved:"Сохранено.",err:"Что-то пошло не так.",load_err:"Данные не загрузились. Обнови страницу через минуту.",captain:"Капитан",base:"Основа",reserve:"Запас",match_n:"Матч №{n}",soon_tag:"скоро",
  disc:"Неофициальный фан-проект. Не связан с Supercell.",
- tournaments:"Турниры",tr_sub:"Где идёт набор и что уже прошло.",now:"Актуальные",past:"Прошедшие",prize:"Призовой фонд",start:"Старт",reg:"Регистрация",st_open:"Идёт набор",st_live:"Идёт сейчас",st_done:"Завершён",no_tr:"Турниров пока нет.",f_tour:"Новый турнир",status:"Статус",contact_l:"Кому писать в Telegram",info_l:"Информация",image_l:"Картинка (сетка или логотип)",img_bad:"Картинка не подошла, попробуй другую.",rank:"Ранг",rank_none:"Не указан",trophies_l:"Ранг"},
+ tournaments:"Турниры",tr_sub:"Где идёт набор и что уже прошло.",now:"Актуальные",past:"Прошедшие",prize:"Призовой фонд",start:"Старт",reg:"Регистрация",st_open:"Идёт набор",st_live:"Идёт сейчас",st_done:"Завершён",no_tr:"Турниров пока нет.",f_tour:"Новый турнир",status:"Статус",contact_l:"Кому писать в Telegram",info_l:"Информация",image_l:"Картинка (сетка или логотип)",img_bad:"Картинка не подошла, попробуй другую.",rank:"Ранг",rank_none:"Не указан",trophies_l:"Ранг",edit:"Изменить",save2:"Сохранить",edit_hint:"Правка: {name}",l_teams:"Команды",l_players:"Игроки",logo_l:"Логотип (по желанию)"},
 uk:{ranking:"Рейтинг",rosters:"Ростери",matches:"Матчі",settings:"Налаштування",lang:"Мова",panel:"Панель",
  rank_sub:"Натисни на команду, щоб побачити її ігри.",th_team:"Команда",th_roster:"Склад",th_wl:"П / Пр",th_pts:"Очки",no_teams:"Команд поки немає.",
  ros_sub:"Тисни на команду, там склад. Потім на гравця.",search:"Знайти команду або гравця",players_n:"Гравців: {n}",no_players:"Тут поки нікого.",nothing:"Нічого не знайшли.",
@@ -156,7 +158,7 @@ uk:{ranking:"Рейтинг",rosters:"Ростери",matches:"Матчі",setti
  del_title:"Видалення",team_note:"(і гравці з матчами)",del_ask:"Видалити? Назад не повернути.",fin:"Внести рахунок",fin_hint:"Вносиш результат запланованого матчу. Після запису він стане зіграним.",cancel:"Скасувати",
  saved:"Збережено.",err:"Щось пішло не так.",load_err:"Дані не завантажились. Онови сторінку за хвилину.",captain:"Капітан",base:"Основа",reserve:"Запас",match_n:"Матч №{n}",soon_tag:"скоро",
  disc:"Неофіційний фан-проєкт. Не пов’язаний із Supercell.",
- tournaments:"Турніри",tr_sub:"Де йде набір і що вже минуло.",now:"Актуальні",past:"Минулі",prize:"Призовий фонд",start:"Старт",reg:"Реєстрація",st_open:"Іде набір",st_live:"Іде зараз",st_done:"Завершено",no_tr:"Турнірів поки немає.",f_tour:"Новий турнір",status:"Статус",contact_l:"Кому писати в Telegram",info_l:"Інформація",image_l:"Картинка (сітка або логотип)",img_bad:"Картинка не підійшла, спробуй іншу.",rank:"Ранг",rank_none:"Не вказано",trophies_l:"Ранг"},
+ tournaments:"Турніри",tr_sub:"Де йде набір і що вже минуло.",now:"Актуальні",past:"Минулі",prize:"Призовий фонд",start:"Старт",reg:"Реєстрація",st_open:"Іде набір",st_live:"Іде зараз",st_done:"Завершено",no_tr:"Турнірів поки немає.",f_tour:"Новий турнір",status:"Статус",contact_l:"Кому писати в Telegram",info_l:"Інформація",image_l:"Картинка (сітка або логотип)",img_bad:"Картинка не підійшла, спробуй іншу.",rank:"Ранг",rank_none:"Не вказано",trophies_l:"Ранг",edit:"Змінити",save2:"Зберегти",edit_hint:"Правка: {name}",l_teams:"Команди",l_players:"Гравці",logo_l:"Логотип (за бажанням)"},
 en:{ranking:"Ranking",rosters:"Rosters",matches:"Matches",settings:"Settings",lang:"Language",panel:"Panel",
  rank_sub:"Tap a team to see its games.",th_team:"Team",th_roster:"Roster",th_wl:"W / L",th_pts:"Points",no_teams:"No teams yet.",
  ros_sub:"Tap a team for its roster, then a player.",search:"Find a team or player",players_n:"Players: {n}",no_players:"Nobody here yet.",nothing:"Nothing found.",
@@ -169,7 +171,7 @@ en:{ranking:"Ranking",rosters:"Rosters",matches:"Matches",settings:"Settings",la
  del_title:"Delete",team_note:"(with its players and matches)",del_ask:"Delete? This can't be undone.",fin:"Enter score",fin_hint:"You're entering the result of a scheduled match. Once saved it moves to played.",cancel:"Cancel",
  saved:"Saved.",err:"Something went wrong.",load_err:"Couldn't load the data. Try refreshing in a minute.",captain:"Captain",base:"Starter",reserve:"Sub",match_n:"Match #{n}",soon_tag:"soon",
  disc:"Unofficial fan project. Not affiliated with Supercell.",
- tournaments:"Tournaments",tr_sub:"Where signups are open and what's already done.",now:"Current",past:"Past",prize:"Prize pool",start:"Starts",reg:"Sign up",st_open:"Signups open",st_live:"Live now",st_done:"Finished",no_tr:"No tournaments yet.",f_tour:"New tournament",status:"Status",contact_l:"Telegram to message",info_l:"Info",image_l:"Image (bracket or logo)",img_bad:"That image didn't work, try another.",rank:"Rank",rank_none:"Not set",trophies_l:"Rank"}};
+ tournaments:"Tournaments",tr_sub:"Where signups are open and what's already done.",now:"Current",past:"Past",prize:"Prize pool",start:"Starts",reg:"Sign up",st_open:"Signups open",st_live:"Live now",st_done:"Finished",no_tr:"No tournaments yet.",f_tour:"New tournament",status:"Status",contact_l:"Telegram to message",info_l:"Info",image_l:"Image (bracket or logo)",img_bad:"That image didn't work, try another.",rank:"Rank",rank_none:"Not set",trophies_l:"Rank",edit:"Edit",save2:"Save",edit_hint:"Editing: {name}",l_teams:"Teams",l_players:"Players",logo_l:"Logo (optional)"}};
 
 let lang = "ru"; try { lang = localStorage.getItem("lang") || "ru"; } catch {}
 if (!L[lang]) lang = "ru";
@@ -179,7 +181,7 @@ const view = $("#view"), dlg = $("#dlg"), drawer = $("#drawer");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DB = { teams: [], players: [], matches: [], tournaments: [] };
 let pass = ""; try { pass = sessionStorage.getItem("adminPass") || ""; } catch {}
-let query = "", finishId = null, tImg = null;
+let query = "", finishId = null, tImg = null, lImg = null, editing = null, lastTeam = null;
 
 const isSched = x => x.score1 < 0 || x.score2 < 0;   // запланированный матч хранится со счётом -1 : -1
 const roleName = r => r === "Капитан" ? t("captain") : r === "Основа" ? t("base") : r === "Запас" ? t("reserve") : r;
@@ -190,7 +192,7 @@ const rankName = n => !rankOk(n) ? "-" : n === 22 ? RN[lang][7] : RN[lang][rankG
 const rk = n => rankOk(n) ? `<span class="rk" style="color:${RC[rankGrp(n)]}">${rankName(n)}</span>` : "";
 const rankOpts = () => `<option value="0">${t("rank_none")}</option>` + [0, 1, 2, 3, 4, 5, 6].map(g => `<optgroup label="${RN[lang][g]}">${[1, 2, 3].map(i => `<option value="${g * 3 + i}">${RN[lang][g]} ${["I", "II", "III"][i - 1]}</option>`).join("")}</optgroup>`).join("") + `<option value="22">${RN[lang][7]}</option>`;
 const fd = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return y ? new Date(y, m - 1, d).toLocaleDateString(LOC[lang], { day: "numeric", month: "long" }) : s; };
-const badge = tm => `<span class="badge" style="background:${esc(tm.color)}">${esc(tm.name[0])}</span>`;
+const badge = tm => tm.logo_v > 0 ? `<span class="badge logo"><img src="/api/logo/${tm.id}?v=${tm.logo_v}" alt=""></span>` : `<span class="badge" style="background:${esc(tm.color)}">${esc(tm.name[0])}</span>`;
 
 async function load() {
   try { const r = await fetch("/api/data"); if (!r.ok) throw 0; DB = await r.json(); DB.tournaments ||= []; return true; }
@@ -262,7 +264,7 @@ function pageMatches() {
 const tgLink = c => { const u = String(c || "").trim().replace(/^@/, ""); return /^[A-Za-z0-9_]{3,32}$/.test(u) ? `<a href="https://t.me/${u}" target="_blank" rel="noopener">@${u}</a>` : esc(c); };
 function tCard(x, past) {
   const facts = [[x.prize, "prize", esc(x.prize)], [x.starts_at, "start", fd(x.starts_at)], [x.contact, "reg", tgLink(x.contact)]].filter(f => f[0]).map(f => `<div><dt>${t(f[1])}:</dt><dd>${f[2]}</dd></div>`).join("");
-  return `<article class="card tcard${past ? " past" : ""}${x.has_image ? "" : " noimg"}">${x.has_image ? `<button class="timg" data-img="${x.id}" aria-label="${esc(x.name)}"><img src="/api/img/${x.id}" alt="" loading="lazy"></button>` : ""}
+  return `<article class="card tcard${past ? " past" : ""}${x.has_image ? "" : " noimg"}">${x.has_image ? `<button class="timg" data-img="${x.id}?v=${x.image_v}" aria-label="${esc(x.name)}"><img src="/api/img/${x.id}?v=${x.image_v}" alt="" loading="lazy"></button>` : ""}
     <div class="tbody"><div class="trow"><h3>${esc(x.name)}</h3><span class="chip ${esc(x.status)}">${t("st_" + x.status)}</span></div>
     ${facts ? `<dl class="facts">${facts}</dl>` : ""}${x.info ? `<p class="info">${esc(x.info)}</p>` : ""}</div></article>`;
 }
@@ -280,7 +282,7 @@ function openTeam(id) {
   const dsc = (a, b) => (b.x.played_at || "").localeCompare(a.x.played_at || "") || b.x.id - a.x.id;
   const rows = (arr, soon) => arr.length ? [...arr].sort(soon ? (a, b) => -dsc(a, b) : dsc).map(r =>
     `<div class="mrow"><span><b>${esc(r.o.name)}</b><small>${esc([fd(r.x.played_at), r.x.tournament].filter(Boolean).join(" · "))}</small></span><span class="sc${soon ? " soon" : ""}">${soon ? t("vs") : r.s}</span></div>`).join("") : `<p class="muted pad">${t("t_none")}</p>`;
-  dlg.innerHTML = `<div class="dtop" style="border-top:4px solid ${esc(tm.color)}"><button class="x" data-close aria-label="X">×</button><h3>${esc(tm.name)}</h3>
+  dlg.innerHTML = `<div class="dtop" style="border-top:4px solid ${esc(tm.color)}"><button class="x" data-close aria-label="X">×</button><h3 style="display:flex;gap:10px;align-items:center">${badge(tm)}${esc(tm.name)}</h3>
     <p><span class="good">${tm.w}</span> / <span class="bad">${tm.l}</span></p></div>
     <div class="cols"><section><h4 class="good">${t("t_wins")} (${tm.wins.length})</h4>${rows(tm.wins)}</section>
     <section><h4 class="bad">${t("t_losses")} (${tm.losses.length})</h4>${rows(tm.losses)}</section></div>
@@ -298,6 +300,8 @@ function openPlayer(id) {
 }
 
 /* ---------- настройки справа ---------- */
+const editKey = () => { if (!editing) return null; const r = DB[editing.t]?.find(z => z.id === editing.id); return !r ? null : { teams: "addTeam", players: "addPlayer", tournaments: "addTournament", matches: isSched(r) ? "addSched" : "addMatch" }[editing.t]; };
+const rowBtns = (k, id) => `<span><button class="btn sm" data-edit="${k}" data-id="${id}">${t("edit")}</button> <button class="btn sm del" data-t="${k}" data-id="${id}">×</button></span>`;
 const sel = (name, extra = "") => `<select class="field" name="${name}" required ${extra}>${DB.teams.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select>`;
 const inp = (label, name, attrs = "") => `<label>${label}<input class="field" name="${name}" ${attrs}></label>`;
 function drawPanel() {
@@ -308,7 +312,8 @@ function drawPanel() {
   else {
     const nm = id => esc(DB.teams.find(z => z.id === id)?.name);
     panel = `<div class="dhead"><span class="muted">${t("panel")}</span><button class="btn sm" id="logout">${t("logout")}</button></div><div class="msg" id="msg"></div>
-    <form class="card" data-a="addTeam"><h4>${t("f_team")}</h4><div class="two">${inp(t("name"), "name", "required maxlength=60")}${inp(t("color"), "color", 'type="color" value="#ff8a2a"')}</div><button class="btn">${t("add")}</button></form>
+    <form class="card" data-a="addTeam"><h4>${t("f_team")}</h4><div class="two">${inp(t("name"), "name", "required maxlength=60")}${inp(t("color"), "color", 'type="color" value="#ff8a2a"')}</div>
+      <label>${t("logo_l")}<input class="field" type="file" id="lfile" accept="image/*"></label><img class="prev" id="lprev" alt="" hidden><button class="btn">${t("add")}</button></form>
     <form class="card" data-a="addPlayer"><h4>${t("f_player")}</h4><label>${t("team")}${sel("team_id")}</label>
       <div class="two">${inp(t("nick"), "nick", "required maxlength=40")}${inp(t("tag"), "tag", 'placeholder="#ABC123" maxlength=20')}</div>
       <div class="two"><label>${t("role_l")}<select class="field" name="role"><option value="Капитан">${t("captain")}</option><option value="Основа" selected>${t("base")}</option><option value="Запас">${t("reserve")}</option></select></label><label>${t("trophies_l")}<select class="field" name="trophies">${rankOpts()}</select></label></div>
@@ -324,10 +329,14 @@ function drawPanel() {
       <label>${t("info_l")}<textarea class="field" name="info" maxlength="2000"></textarea></label>
       <label>${t("image_l")}<input class="field" type="file" id="timg" accept="image/*"></label><img class="prev" id="tprev" alt="" hidden><button class="btn">${t("add")}</button></form>
     <div><h4>${t("del_title")}</h4><div class="dl">
-      ${DB.tournaments.map(x => `<div><span>${esc(x.name)}</span><span><select class="field" data-st="${x.id}" style="width:auto;padding:4px 8px">${["open", "live", "done"].map(z => `<option value="${z}"${x.status === z ? " selected" : ""}>${t("st_" + z)}</option>`).join("")}</select> <button class="btn sm del" data-t="tournaments" data-id="${x.id}">×</button></span></div>`).join("")}
-      ${DB.teams.map(x => `<div><span>${esc(x.name)} <span class="muted">${t("team_note")}</span></span><button class="btn sm del" data-t="teams" data-id="${x.id}">×</button></div>`).join("")}
-      ${DB.players.map(p => `<div><span>${esc(p.nick)}</span><button class="btn sm del" data-t="players" data-id="${p.id}">×</button></div>`).join("")}
-      ${DB.matches.map(x => `<div><span>${t("match_n", { n: x.id })}: ${nm(x.team1)} ${isSched(x) ? t("vs") : x.score1 + ":" + x.score2} ${nm(x.team2)}</span><span>${isSched(x) ? `<button class="btn sm" data-fin="${x.id}">${t("fin")}</button> ` : ""}<button class="btn sm del" data-t="matches" data-id="${x.id}">×</button></span></div>`).join("")}
+      <h5>${t("tournaments")}</h5>
+      ${DB.tournaments.map(x => `<div><span>${esc(x.name)}</span><span><select class="field" data-st="${x.id}" style="width:auto;padding:4px 8px">${["open", "live", "done"].map(z => `<option value="${z}"${x.status === z ? " selected" : ""}>${t("st_" + z)}</option>`).join("")}</select> ${rowBtns("tournaments", x.id)}</span></div>`).join("")}
+      <h5>${t("l_teams")}</h5>
+      ${DB.teams.map(x => `<div><span>${esc(x.name)} <span class="muted">${t("team_note")}</span></span>${rowBtns("teams", x.id)}</div>`).join("")}
+      <h5>${t("l_players")}</h5>
+      ${DB.players.map(p => `<div><span>${esc(p.nick)} <span class="muted">· ${nm(p.team_id)}</span></span>${rowBtns("players", p.id)}</div>`).join("")}
+      <h5>${t("matches")}</h5>
+      ${DB.matches.map(x => `<div><span>${t("match_n", { n: x.id })}: ${nm(x.team1)} ${isSched(x) ? t("vs") : x.score1 + ":" + x.score2} ${nm(x.team2)}</span><span>${isSched(x) ? `<button class="btn sm" data-fin="${x.id}">${t("fin")}</button> ` : ""}<button class="btn sm" data-edit="matches" data-id="${x.id}">${t("edit")}</button> <button class="btn sm del" data-t="matches" data-id="${x.id}">×</button></span></div>`).join("")}
     </div></div>`;
   }
   drawer.innerHTML = `<div class="dr"><div class="dhead"><h3>${t("settings")}</h3><button class="x" data-close aria-label="X">×</button></div>
@@ -337,17 +346,34 @@ function drawPanel() {
     if (r.ok) { pass = pw; try { sessionStorage.setItem("adminPass", pw); } catch {} drawPanel(); } else $("#msg").textContent = t("wrong");
   };
   else {
+    const lf = $("#lfile"); lf.onchange = async () => { lImg = lf.files[0] ? await compress(lf.files[0], 256) : null; const pv = $("#lprev"); pv.hidden = !lImg; if (lImg) pv.src = lImg; else if (lf.files[0]) $("#msg").textContent = t("img_bad"); };
     const fi = $("#timg"); fi.onchange = async () => { tImg = fi.files[0] ? await compress(fi.files[0]) : null; const pv = $("#tprev"); pv.hidden = !tImg; if (tImg) pv.src = tImg; else if (fi.files[0]) $("#msg").textContent = t("img_bad"); };
     $("#logout").onclick = () => { pass = ""; try { sessionStorage.removeItem("adminPass"); } catch {} drawPanel(); };
     drawer.querySelectorAll("form[data-a]").forEach(f => f.onsubmit = async e => {
       e.preventDefault(); const a = f.dataset.a, b = { action: a === "addSched" ? "addMatch" : a, ...Object.fromEntries(new FormData(f)) };
       if (a === "addSched") { b.score1 = -1; b.score2 = -1; }
       if (a === "addTournament") b.image = tImg || "";
-      await send(b, a === "addMatch" ? finishId : null);
+      if (a === "addTeam") b.logo = lImg || "";
+      if (a === "addPlayer") lastTeam = b.team_id;
+      if (editKey() === a) { b.action = "update"; b.table = editing.t; b.id = editing.id; }
+      await send(b, a === "addMatch" && b.action !== "update" ? finishId : null);
     });
     drawer.querySelectorAll(".del").forEach(b => b.onclick = async () => { if (confirm(t("del_ask"))) await send({ action: "delete", table: b.dataset.t, id: b.dataset.id }); });
+    const pf = drawer.querySelector('form[data-a="addPlayer"]');
+    if (lastTeam && [...pf.team_id.options].some(o => o.value == lastTeam)) pf.team_id.value = lastTeam;
+    pf.team_id.onchange = () => { lastTeam = pf.team_id.value; };
+    const ek = editKey();
+    if (ek) {
+      const rec = DB[editing.t].find(z => z.id === editing.id), f = drawer.querySelector(`form[data-a="${ek}"]`);
+      for (const [k, v] of Object.entries(rec)) if (f.elements[k] && f.elements[k].type !== "file") f.elements[k].value = v ?? "";
+      f.querySelector("h4").textContent = t("edit_hint", { name: rec.name || rec.nick || "#" + rec.id });
+      f.querySelector("button:not([type=button])").textContent = t("save2");
+      f.insertAdjacentHTML("beforeend", `<button type="button" class="btn ghost" id="nocancel">${t("cancel")}</button>`);
+      $("#nocancel").onclick = () => { editing = null; drawPanel(); };
+    } else editing = null;
+    drawer.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { editing = { t: b.dataset.edit, id: +b.dataset.id }; finishId = null; tImg = lImg = null; drawPanel(); drawer.querySelector(`form[data-a="${editKey()}"]`)?.scrollIntoView({ block: "center" }); });
     drawer.querySelectorAll("[data-st]").forEach(z => z.onchange = () => send({ action: "setStatus", id: z.dataset.st, status: z.value }));
-    drawer.querySelectorAll("[data-fin]").forEach(b => b.onclick = () => { finishId = +b.dataset.fin; drawPanel(); const x = DB.matches.find(z => z.id === finishId), f = $("#fm");
+    drawer.querySelectorAll("[data-fin]").forEach(b => b.onclick = () => { editing = null; finishId = +b.dataset.fin; drawPanel(); const x = DB.matches.find(z => z.id === finishId), f = $("#fm");
       if (x) { f.team1.value = x.team1; f.team2.value = x.team2; f.tournament.value = x.tournament; f.played_at.value = x.played_at; } f.scrollIntoView({ block: "center" }); });
     if (finishId) { const x = DB.matches.find(z => z.id === finishId), f = $("#fm"); if (x && f) { f.team1.value = x.team1; f.team2.value = x.team2; f.tournament.value = x.tournament; f.played_at.value = x.played_at; } $("#nofin").onclick = () => { finishId = null; drawPanel(); }; }
   }
@@ -359,18 +385,18 @@ async function adminCall(body, password = pass) {
 async function send(body, fin) {
   let r = await adminCall(body);
   if (r.ok && fin) { finishId = null; r = await adminCall({ action: "delete", table: "matches", id: fin }); }
-  if (r.ok) { if (body.action === "addTournament") tImg = null; await load(); route(); drawPanel(); $("#msg").textContent = t("saved"); return; }
+  if (r.ok) { const up = body.action === "update"; if (body.action === "addTournament" || (up && body.table === "tournaments")) tImg = null; if (body.action === "addTeam" || (up && body.table === "teams")) lImg = null; if (up) editing = null; await load(); route(); drawPanel(); $("#msg").textContent = t("saved"); if (body.action === "addPlayer") drawer.querySelector('form[data-a="addPlayer"] [name=nick]')?.focus({ preventScroll: true }); return; }
   if (r.error === "Неверный пароль") { pass = ""; try { sessionStorage.removeItem("adminPass"); } catch {} drawPanel(); $("#msg").textContent = t("wrong"); return; }
   $("#msg").className = "msg bad"; $("#msg").textContent = r.error || t("err");
 }
 
-function compress(file) {
+function compress(file, max = 1100) {
   return new Promise(res => {
     const img = new Image(), u = URL.createObjectURL(file);
     img.onload = () => {
       const go = (max, q) => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); let d = c.toDataURL("image/webp", q); return d.startsWith("data:image/webp") ? d : c.toDataURL("image/jpeg", q); };
-      let d = go(1100, .82); if (d.length > 650000) d = go(800, .7);
+      let d = go(max, .82); if (d.length > 650000) d = go(max * .7, .7);
       URL.revokeObjectURL(u); res(d.length > 690000 ? null : d);
     };
     img.onerror = () => res(null); img.src = u;
